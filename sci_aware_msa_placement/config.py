@@ -12,9 +12,9 @@ PROLOG_DIR = PROJECT_ROOT / "prolog"
 PLACEMENT_PL = PROLOG_DIR / "placement.pl"
 
 # Execution
-EXPERIMENT_NAME = "network-sci-optimum-optimized-v1"
+EXPERIMENT_NAME = "network-sci-optimum-v1"
 RAY_ADDRESS = "auto"
-CPUS_PER_TRIAL = 8
+CPUS_PER_TRIAL = 16
 TIMEOUT_SECONDS = 1800
 ENCODING = "utf-8"
 RESUME_EXPERIMENT = True
@@ -201,7 +201,7 @@ LINK_DISTANCE_KM_RANGE = (5.0, 1000.0)
 
 # MILP baseline
 MILP_SOLVER = "SCIP"
-MILP_TIMEOUT_SECONDS = 1800  # None: unlimited; otherwise a positive number of seconds
+MILP_TIMEOUT_SECONDS = 3600  # None: unlimited; otherwise a positive number of seconds
 MILP_THREADS = 1
 MILP_OBJECTIVE_SCALE = 1_000_000_000.0
 MILP_SCIP_PARAMETERS = "limits/gap = 0\nlimits/absgap = 0\nnumerics/feastol = 1e-9"
