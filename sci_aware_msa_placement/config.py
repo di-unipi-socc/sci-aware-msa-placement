@@ -12,7 +12,7 @@ PROLOG_DIR = PROJECT_ROOT / "prolog"
 PLACEMENT_PL = PROLOG_DIR / "placement.pl"
 
 # Execution
-EXPERIMENT_NAME = "network-sci-optimum-v1"
+EXPERIMENT_NAME = "network-sci-heuristics-v2"
 RAY_ADDRESS = "auto"
 CPUS_PER_TRIAL = 16
 TIMEOUT_SECONDS = 1800
@@ -45,7 +45,18 @@ NETWORK_WEIGHTS = [
     (0.20, 0.60, 0.20),
     (0.20, 0.20, 0.60),
 ]
-HEURISTICS = ["optimum"]
+# HEURISTICS = ["optimum"]
+HEURISTICS = [
+    # "optimum",
+    *(f"capacityonly({k})" for k in TOP_K_VALUES),
+    *(f"greenonly({k})" for k in TOP_K_VALUES),
+    *(
+        f"networkaware({greenness},{capacity},{centrality})"
+        for greenness, capacity, centrality in NETWORK_WEIGHTS
+    ),
+    # "scigreedy",
+    # "scilocalsearch",
+]
 SCOPES = ["components_only", "components_and_network"]
 SCOPE_DEPENDENT_HEURISTICS = {"optimum", "scigreedy", "scilocalsearch"}
 PLACEMENT_CONFIGS = [
