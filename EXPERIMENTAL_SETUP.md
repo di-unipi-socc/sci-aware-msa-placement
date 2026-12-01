@@ -70,13 +70,19 @@ This formulation avoids service-pair × node-pair product variables.
 positive value sets a solve limit in seconds. A timed-out incumbent is never
 used as a certified optimum. Relative and absolute MIP gap limits are zero;
 feasibility tolerance, objective scaling and thread count are in `config.py`.
-An optimum is accepted only with solver status `OPTIMAL`; infeasibility and
-other statuses remain explicit failed baseline rows. Optimality is certified
+Only solver status `OPTIMAL` supplies a certified optimum reference. A
+`FEASIBLE` incumbent is retained with its placement, Prolog-evaluated SCI,
+solver objective and best bound; after validation it has `success=True`,
+but is never used as an optimum reference. Statuses without an incumbent
+remain explicit failed baseline rows. Optimality is certified
 within the solver's numerical tolerances, not exact rational arithmetic.
 Every returned placement is validated and its four SCI contributions are
-recomputed by Prolog. MILP and Prolog objectives must agree within configured
-tolerances or the trial fails validation. Large instances may remain running
-or exhaust memory; there is no fallback to an unproven incumbent.
+recomputed by Prolog. For certified optima and component-only placements,
+MILP and Prolog objectives must agree within configured tolerances. For a
+network-inclusive feasible incumbent, Prolog may find a lower cost by using
+shortest routes for the same assignment; its cost must not exceed the solver
+objective beyond those tolerances. Large instances may still exhaust memory;
+saving an incumbent requires the solver to return normally.
 
 ## Grid and reference matching
 

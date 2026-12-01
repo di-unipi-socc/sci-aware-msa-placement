@@ -61,14 +61,14 @@ class Experiment:
                 result["time"] = elapsed
                 if placement is None:
                     result["error"] = (
-                        f"MILP did not certify an optimum: {statistics['solver_status']}"
+                        f"MILP did not return a feasible placement: {statistics['solver_status']}"
                     )
                     return result
             metrics = self._run_prolog(
                 application, app_path, infra_path, placement, elapsed
             )
             result.update(metrics)
-            if result["solver_status"] == "optimal" and metrics["error"] is None:
+            if result["solver_status"] in {"optimal", "feasible"} and metrics["error"] is None:
                 measured = (
                     metrics["component_operational_sci"]
                     + metrics["component_embodied_sci"]
@@ -78,12 +78,18 @@ class Experiment:
                         metrics["network_operational_sci"]
                         + metrics["network_embodied_sci"]
                     )
-                if not math.isclose(
+                agrees = math.isclose(
                     measured,
                     result["solver_objective_sci"],
                     rel_tol=config.MILP_VALIDATION_RTOL,
                     abs_tol=config.MILP_VALIDATION_ATOL,
-                ):
+                )
+                # Feasible flows need not use shortest routes for the placement.
+                exact_cost = (
+                    result["solver_status"] == "optimal"
+                    or self.parameters["scope"] == "components_only"
+                )
+                if not agrees and (exact_cost or measured > result["solver_objective_sci"]):
                     raise ValueError(
                         f"MILP/Prolog SCI mismatch: {result['solver_objective_sci']} vs {measured}"
                     )

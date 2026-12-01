@@ -162,7 +162,7 @@ def solve_optimum(application, network, parameters):
         "solver_nodes": solver.nodes(),
     }
     placement = None
-    if status == solver.OPTIMAL:
+    if status in (solver.OPTIMAL, solver.FEASIBLE):
         statistics["solver_objective_sci"] = (
             objective.Value() / config.MILP_OBJECTIVE_SCALE
         )
