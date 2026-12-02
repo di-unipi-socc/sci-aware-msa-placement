@@ -1,0 +1,101 @@
+\begin{table}[htbp]
+\centering
+\caption{SCI / optimum [×] by network topology, scope, application size, heuristic — service order: traffic. N, median, quartiles, range and IQR of the plotted values; unlisted dimensions are pooled.}
+\label{tab:optimality-gap-ratio-by-topology-and-scope-traffic}
+\begin{tabular}{lllllllllll}
+\toprule
+scope\_label & application\_size & network\_topology & heuristic\_plot & N & Median & Q1 & Q3 & Min & Max & IQR \\
+\midrule
+Components + network & 10 & BA & balanced(100) & 180 & 1.66977 & 1.28693 & 2.64658 & 1 & 4.0396 & 1.35965 \\
+Components + network & 10 & BA & capacityonly(100) & 180 & 2.6714 & 1.87923 & 3.70823 & 1 & 6.12835 & 1.82899 \\
+Components + network & 10 & BA & greenonly(100) & 180 & 5.2032 & 3.61515 & 7.69728 & 1.26782 & 22.2292 & 4.08214 \\
+Components + network & 10 & BA & networkonly(100) & 180 & 2.35979 & 1.84097 & 2.90758 & 1.21755 & 5.52103 & 1.06662 \\
+Components + network & 10 & BA & optimum & 180 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 10 & ER & balanced(100) & 180 & 1.50033 & 1.17744 & 2.22398 & 1 & 4.08422 & 1.04654 \\
+Components + network & 10 & ER & capacityonly(100) & 180 & 2.66166 & 1.9463 & 3.78673 & 1.09031 & 6.1227 & 1.84043 \\
+Components + network & 10 & ER & greenonly(100) & 180 & 3.39726 & 2.34124 & 4.79878 & 1.01789 & 12.4819 & 2.45755 \\
+Components + network & 10 & ER & networkonly(100) & 180 & 2.1964 & 1.5995 & 2.78501 & 1.18471 & 4.27865 & 1.18551 \\
+Components + network & 10 & ER & optimum & 180 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 10 & IAAG & balanced(100) & 180 & 1.61345 & 1.10178 & 2.22834 & 1 & 4.43791 & 1.12656 \\
+Components + network & 10 & IAAG & capacityonly(100) & 180 & 2.53536 & 1.87923 & 3.68478 & 1 & 5.61064 & 1.80555 \\
+Components + network & 10 & IAAG & greenonly(100) & 180 & 9.37269 & 5.64241 & 17.2538 & 1.97873 & 82.7002 & 11.6114 \\
+Components + network & 10 & IAAG & networkonly(100) & 180 & 2.74923 & 1.97705 & 3.31297 & 1.28574 & 8.15313 & 1.33592 \\
+Components + network & 10 & IAAG & optimum & 180 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 20 & BA & balanced(100) & 120 & 1.57966 & 1.06276 & 2.19133 & 1 & 5.37429 & 1.12856 \\
+Components + network & 20 & BA & capacityonly(100) & 120 & 1.98084 & 1.38661 & 3.05709 & 1 & 5.26645 & 1.67048 \\
+Components + network & 20 & BA & greenonly(100) & 120 & 5.13961 & 3.40774 & 7.08419 & 1.53194 & 13.1006 & 3.67646 \\
+Components + network & 20 & BA & networkonly(100) & 120 & 1.98897 & 1.69664 & 2.85843 & 1.33555 & 4.21974 & 1.16179 \\
+Components + network & 20 & BA & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 20 & ER & balanced(100) & 118 & 1.33936 & 1.03278 & 1.97534 & 1 & 3.48775 & 0.942555 \\
+Components + network & 20 & ER & capacityonly(100) & 118 & 2.21427 & 1.57078 & 3.15105 & 1 & 5.26051 & 1.58028 \\
+Components + network & 20 & ER & greenonly(100) & 118 & 3.65082 & 2.43493 & 4.71426 & 1.24479 & 8.6423 & 2.27932 \\
+Components + network & 20 & ER & networkonly(100) & 118 & 2.17442 & 1.59549 & 2.60448 & 1.14342 & 4.17692 & 1.00899 \\
+Components + network & 20 & ER & optimum & 118 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 20 & IAAG & balanced(100) & 120 & 1.26684 & 1.02744 & 1.86811 & 1 & 3.43708 & 0.84067 \\
+Components + network & 20 & IAAG & capacityonly(100) & 120 & 1.92539 & 1.31061 & 3.06494 & 1 & 5.26645 & 1.75433 \\
+Components + network & 20 & IAAG & greenonly(100) & 120 & 10.5641 & 6.07271 & 17.0237 & 2.3475 & 38.5381 & 10.951 \\
+Components + network & 20 & IAAG & networkonly(100) & 120 & 2.44863 & 1.87527 & 3.36544 & 1.17534 & 6.57502 & 1.49018 \\
+Components + network & 20 & IAAG & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 40 & BA & balanced(100) & 49 & 1.4716 & 1.2099 & 2.01202 & 1.07485 & 2.78919 & 0.802123 \\
+Components + network & 40 & BA & capacityonly(100) & 49 & 2.04469 & 1.69081 & 2.77289 & 1.28419 & 4.13336 & 1.08208 \\
+Components + network & 40 & BA & greenonly(100) & 49 & 3.84057 & 2.83753 & 5.05451 & 1.67506 & 9.734 & 2.21699 \\
+Components + network & 40 & BA & networkonly(100) & 49 & 1.91951 & 1.65324 & 2.31238 & 1.33807 & 3.68476 & 0.659137 \\
+Components + network & 40 & BA & optimum & 49 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 40 & ER & balanced(100) & 31 & 1.35253 & 1.18558 & 1.80419 & 1.08043 & 2.84179 & 0.618602 \\
+Components + network & 40 & ER & capacityonly(100) & 31 & 1.66523 & 1.41885 & 2.66145 & 1.20777 & 3.60446 & 1.2426 \\
+Components + network & 40 & ER & greenonly(100) & 31 & 2.228 & 1.975 & 2.76588 & 1.34757 & 4.16099 & 0.79088 \\
+Components + network & 40 & ER & networkonly(100) & 31 & 1.78785 & 1.47545 & 2.05156 & 1.24193 & 2.74595 & 0.576113 \\
+Components + network & 40 & ER & optimum & 31 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components + network & 40 & IAAG & balanced(100) & 65 & 1.61912 & 1.25815 & 2.0695 & 1.04526 & 3.18742 & 0.811349 \\
+Components + network & 40 & IAAG & capacityonly(100) & 65 & 2.73165 & 2.18252 & 3.21972 & 1.10089 & 7.25364 & 1.0372 \\
+Components + network & 40 & IAAG & greenonly(100) & 65 & 7.32934 & 4.78799 & 10.9244 & 2.19782 & 31.5189 & 6.13644 \\
+Components + network & 40 & IAAG & networkonly(100) & 65 & 2.09616 & 1.72326 & 2.74396 & 1.09177 & 6.14561 & 1.0207 \\
+Components + network & 40 & IAAG & optimum & 65 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 10 & BA & balanced(100) & 180 & 1.72501 & 1.38536 & 2.67373 & 1.19089 & 5.123 & 1.28837 \\
+Components only & 10 & BA & capacityonly(100) & 180 & 3.43937 & 2.36331 & 4.43179 & 1.31661 & 6.60371 & 2.06848 \\
+Components only & 10 & BA & greenonly(100) & 180 & 1.12786 & 1.07211 & 1.21012 & 1.0089 & 1.40078 & 0.138009 \\
+Components only & 10 & BA & networkonly(100) & 180 & 2.45711 & 1.96693 & 3.03386 & 1.27731 & 5.00966 & 1.06693 \\
+Components only & 10 & BA & optimum & 180 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 10 & ER & balanced(100) & 180 & 1.6908 & 1.38937 & 2.5465 & 1.10958 & 4.55509 & 1.15713 \\
+Components only & 10 & ER & capacityonly(100) & 180 & 3.40446 & 2.33824 & 4.42657 & 1.31661 & 6.56412 & 2.08833 \\
+Components only & 10 & ER & greenonly(100) & 180 & 1.12046 & 1.07167 & 1.21768 & 1.0118 & 1.40178 & 0.146015 \\
+Components only & 10 & ER & networkonly(100) & 180 & 2.27563 & 1.90713 & 2.96639 & 1.18529 & 4.89247 & 1.05926 \\
+Components only & 10 & ER & optimum & 180 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 10 & IAAG & balanced(100) & 180 & 1.76865 & 1.40284 & 2.55354 & 1.18374 & 5.04093 & 1.1507 \\
+Components only & 10 & IAAG & capacityonly(100) & 180 & 3.43937 & 2.35882 & 4.43052 & 1.31661 & 6.60371 & 2.0717 \\
+Components only & 10 & IAAG & greenonly(100) & 180 & 1.12723 & 1.07641 & 1.19946 & 1.0089 & 1.39826 & 0.123041 \\
+Components only & 10 & IAAG & networkonly(100) & 180 & 2.41785 & 2.13001 & 2.96908 & 1.23873 & 4.42624 & 0.839074 \\
+Components only & 10 & IAAG & optimum & 180 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 20 & BA & balanced(100) & 120 & 1.68146 & 1.38097 & 2.56422 & 1.17456 & 4.37086 & 1.18325 \\
+Components only & 20 & BA & capacityonly(100) & 120 & 3.11098 & 2.31268 & 4.27377 & 1.29332 & 6.27855 & 1.96109 \\
+Components only & 20 & BA & greenonly(100) & 120 & 1.1515 & 1.10573 & 1.20147 & 1.03647 & 1.29716 & 0.0957396 \\
+Components only & 20 & BA & networkonly(100) & 120 & 2.26343 & 1.84587 & 3.21919 & 1.2607 & 4.74934 & 1.37333 \\
+Components only & 20 & BA & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 20 & ER & balanced(100) & 120 & 1.7033 & 1.34528 & 2.60953 & 1.10943 & 4.26236 & 1.26425 \\
+Components only & 20 & ER & capacityonly(100) & 120 & 3.07691 & 2.28402 & 4.29747 & 1.29332 & 6.21611 & 2.01344 \\
+Components only & 20 & ER & greenonly(100) & 120 & 1.14215 & 1.09769 & 1.20001 & 1.03725 & 1.29456 & 0.102322 \\
+Components only & 20 & ER & networkonly(100) & 120 & 2.33436 & 1.85719 & 2.92706 & 1.23241 & 4.84375 & 1.06987 \\
+Components only & 20 & ER & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 20 & IAAG & balanced(100) & 120 & 1.82804 & 1.37884 & 2.48894 & 1.1956 & 4.75503 & 1.1101 \\
+Components only & 20 & IAAG & capacityonly(100) & 120 & 3.1974 & 2.30235 & 4.31965 & 1.29332 & 6.27855 & 2.0173 \\
+Components only & 20 & IAAG & greenonly(100) & 120 & 1.14708 & 1.10808 & 1.21061 & 1.03974 & 1.29573 & 0.102523 \\
+Components only & 20 & IAAG & networkonly(100) & 120 & 2.50715 & 2.03713 & 2.77205 & 1.54336 & 4.45502 & 0.734921 \\
+Components only & 20 & IAAG & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 40 & BA & balanced(100) & 120 & 1.73575 & 1.50226 & 2.40044 & 1.18481 & 4.03081 & 0.898186 \\
+Components only & 40 & BA & capacityonly(100) & 120 & 2.95274 & 2.21838 & 3.68924 & 1.30178 & 5.15859 & 1.47086 \\
+Components only & 40 & BA & greenonly(100) & 120 & 1.16381 & 1.13349 & 1.19991 & 1.06962 & 1.32065 & 0.0664198 \\
+Components only & 40 & BA & networkonly(100) & 120 & 2.42292 & 1.79633 & 3.15345 & 1.27667 & 4.34455 & 1.35712 \\
+Components only & 40 & BA & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 40 & ER & balanced(100) & 120 & 1.79364 & 1.34019 & 2.40609 & 1.14129 & 3.5357 & 1.0659 \\
+Components only & 40 & ER & capacityonly(100) & 120 & 2.94502 & 2.21991 & 3.68372 & 1.29614 & 5.16765 & 1.46382 \\
+Components only & 40 & ER & greenonly(100) & 120 & 1.16863 & 1.13698 & 1.19638 & 1.07 & 1.32728 & 0.0594028 \\
+Components only & 40 & ER & networkonly(100) & 120 & 2.25483 & 1.86215 & 2.8408 & 1.17796 & 4.3612 & 0.978656 \\
+Components only & 40 & ER & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Components only & 40 & IAAG & balanced(100) & 120 & 1.84351 & 1.42083 & 2.24179 & 1.2012 & 4.64763 & 0.820953 \\
+Components only & 40 & IAAG & capacityonly(100) & 120 & 2.94654 & 2.21749 & 3.68897 & 1.31054 & 5.1674 & 1.47148 \\
+Components only & 40 & IAAG & greenonly(100) & 120 & 1.16793 & 1.13461 & 1.20424 & 1.07216 & 1.3274 & 0.0696263 \\
+Components only & 40 & IAAG & networkonly(100) & 120 & 2.3084 & 1.97603 & 2.61547 & 1.3531 & 4.34344 & 0.639439 \\
+Components only & 40 & IAAG & optimum & 120 & 1 & 1 & 1 & 1 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

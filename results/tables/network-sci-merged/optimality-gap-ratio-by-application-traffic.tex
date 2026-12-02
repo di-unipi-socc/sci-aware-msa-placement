@@ -1,0 +1,191 @@
+\begin{table}[htbp]
+\centering
+\caption{SCI / optimum [×] by Nodes, Application topology, Scope, Heuristic — median and IQR — service order: traffic. N, median, quartiles, range and IQR of the plotted values; unlisted dimensions are pooled.}
+\label{tab:optimality-gap-ratio-by-application-traffic}
+\begin{tabular}{lllllllllll}
+\toprule
+app\_topology & scope\_label & infrastructure\_size & heuristic\_plot & N & Median & Q1 & Q3 & Min & Max & IQR \\
+\midrule
+BA & Components + network & 16 & balanced(100) & 90 & 1.4248 & 1.18708 & 1.86959 & 1 & 2.92619 & 0.682513 \\
+BA & Components + network & 16 & capacityonly(100) & 90 & 1.55427 & 1.25324 & 2.06041 & 1 & 3.98365 & 0.807176 \\
+BA & Components + network & 16 & greenonly(100) & 90 & 2.45523 & 1.94177 & 3.36147 & 1.01789 & 9.69479 & 1.4197 \\
+BA & Components + network & 16 & networkonly(100) & 90 & 1.55657 & 1.37571 & 1.84663 & 1.1464 & 2.91881 & 0.470921 \\
+BA & Components + network & 16 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components + network & 32 & balanced(100) & 90 & 1.40753 & 1.16732 & 2.09059 & 1 & 3.18254 & 0.923276 \\
+BA & Components + network & 32 & capacityonly(100) & 90 & 1.66842 & 1.28454 & 2.43388 & 1 & 3.4814 & 1.14935 \\
+BA & Components + network & 32 & greenonly(100) & 90 & 3.2575 & 2.40633 & 4.99194 & 1.48015 & 11.482 & 2.58561 \\
+BA & Components + network & 32 & networkonly(100) & 90 & 1.76796 & 1.52557 & 2.31865 & 1.18471 & 5.5033 & 0.793072 \\
+BA & Components + network & 32 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components + network & 64 & balanced(100) & 86 & 1.63129 & 1.09567 & 2.39343 & 1 & 5.37429 & 1.29776 \\
+BA & Components + network & 64 & capacityonly(100) & 86 & 3.42121 & 2.81872 & 3.66117 & 2.22759 & 5.23399 & 0.842449 \\
+BA & Components + network & 64 & greenonly(100) & 86 & 5.06165 & 3.7889 & 8.40483 & 2.30414 & 15.933 & 4.61593 \\
+BA & Components + network & 64 & networkonly(100) & 86 & 2.49058 & 2.15804 & 3.19185 & 1.41236 & 5.69155 & 1.03381 \\
+BA & Components + network & 64 & optimum & 86 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components + network & 128 & balanced(100) & 75 & 1.54263 & 1.23094 & 2.51049 & 1 & 3.78308 & 1.27955 \\
+BA & Components + network & 128 & capacityonly(100) & 75 & 2.6714 & 2.01302 & 3.05643 & 1.30784 & 5.96246 & 1.04341 \\
+BA & Components + network & 128 & greenonly(100) & 75 & 6.55149 & 4.98308 & 10.0594 & 2.83975 & 31.0143 & 5.0763 \\
+BA & Components + network & 128 & networkonly(100) & 75 & 2.57263 & 2.15992 & 3.0137 & 1.46362 & 6.57502 & 0.853775 \\
+BA & Components + network & 128 & optimum & 75 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components + network & 256 & balanced(100) & 70 & 1.48255 & 1.24014 & 1.9548 & 1 & 2.78705 & 0.714661 \\
+BA & Components + network & 256 & capacityonly(100) & 70 & 2.54796 & 1.88162 & 4.64628 & 1.48202 & 7.25364 & 2.76466 \\
+BA & Components + network & 256 & greenonly(100) & 70 & 8.451 & 5.49617 & 16.7171 & 3.19006 & 51.3365 & 11.221 \\
+BA & Components + network & 256 & networkonly(100) & 70 & 2.56937 & 1.99167 & 3.29281 & 1.45695 & 7.0876 & 1.30114 \\
+BA & Components + network & 256 & optimum & 70 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components + network & 512 & balanced(100) & 64 & 1.3391 & 1.10085 & 2.191 & 1 & 4.39095 & 1.09016 \\
+BA & Components + network & 512 & capacityonly(100) & 64 & 2.13435 & 1.83425 & 3.93871 & 1.02796 & 4.67098 & 2.10446 \\
+BA & Components + network & 512 & greenonly(100) & 64 & 9.0911 & 6.12236 & 16.3051 & 2.96824 & 38.5381 & 10.1827 \\
+BA & Components + network & 512 & networkonly(100) & 64 & 2.5869 & 2.15118 & 2.94326 & 1.60523 & 5.89081 & 0.792087 \\
+BA & Components + network & 512 & optimum & 64 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components only & 16 & balanced(100) & 90 & 1.60297 & 1.4415 & 1.84253 & 1.14129 & 2.69502 & 0.401027 \\
+BA & Components only & 16 & capacityonly(100) & 90 & 2.21855 & 1.67891 & 3.44955 & 1.29614 & 5.23083 & 1.77064 \\
+BA & Components only & 16 & greenonly(100) & 90 & 1.10131 & 1.06516 & 1.16836 & 1.0089 & 1.25297 & 0.103192 \\
+BA & Components only & 16 & networkonly(100) & 90 & 1.77483 & 1.46604 & 2.05862 & 1.17796 & 2.79896 & 0.59258 \\
+BA & Components only & 16 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components only & 32 & balanced(100) & 90 & 1.48709 & 1.39535 & 2.33451 & 1.10958 & 4.94646 & 0.939165 \\
+BA & Components only & 32 & capacityonly(100) & 90 & 2.3095 & 1.48619 & 3.30452 & 1.41928 & 5.13603 & 1.81833 \\
+BA & Components only & 32 & greenonly(100) & 90 & 1.17865 & 1.12451 & 1.21447 & 1.02174 & 1.28425 & 0.0899618 \\
+BA & Components only & 32 & networkonly(100) & 90 & 1.91992 & 1.65056 & 2.59467 & 1.25311 & 4.03294 & 0.944109 \\
+BA & Components only & 32 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components only & 64 & balanced(100) & 90 & 1.72139 & 1.22255 & 3.53447 & 1.17456 & 4.19817 & 2.31192 \\
+BA & Components only & 64 & capacityonly(100) & 90 & 4.07003 & 3.57497 & 4.35235 & 3.21787 & 6.37644 & 0.777384 \\
+BA & Components only & 64 & greenonly(100) & 90 & 1.14481 & 1.10896 & 1.19907 & 1.03528 & 1.24282 & 0.0901099 \\
+BA & Components only & 64 & networkonly(100) & 90 & 2.40117 & 2.17109 & 2.96155 & 1.61782 & 3.94581 & 0.790455 \\
+BA & Components only & 64 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components only & 128 & balanced(100) & 90 & 1.92361 & 1.61698 & 3.04576 & 1.22483 & 4.95804 & 1.42878 \\
+BA & Components only & 128 & capacityonly(100) & 90 & 3.26991 & 2.53872 & 3.75223 & 2.25501 & 4.43179 & 1.21351 \\
+BA & Components only & 128 & greenonly(100) & 90 & 1.13267 & 1.10125 & 1.19821 & 1.03717 & 1.33587 & 0.0969644 \\
+BA & Components only & 128 & networkonly(100) & 90 & 2.73665 & 2.31319 & 3.36908 & 1.78893 & 4.90273 & 1.05589 \\
+BA & Components only & 128 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components only & 256 & balanced(100) & 90 & 1.82674 & 1.52371 & 2.59438 & 1.22459 & 2.94744 & 1.07067 \\
+BA & Components only & 256 & capacityonly(100) & 90 & 2.71747 & 2.38511 & 5.02727 & 2.00177 & 6.29372 & 2.64216 \\
+BA & Components only & 256 & greenonly(100) & 90 & 1.15913 & 1.12656 & 1.18887 & 1.0685 & 1.26104 & 0.0623071 \\
+BA & Components only & 256 & networkonly(100) & 90 & 2.6665 & 2.11757 & 3.30983 & 1.66146 & 4.24608 & 1.19227 \\
+BA & Components only & 256 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+BA & Components only & 512 & balanced(100) & 90 & 1.59925 & 1.33053 & 2.55431 & 1.23737 & 4.84091 & 1.22378 \\
+BA & Components only & 512 & capacityonly(100) & 90 & 2.52347 & 2.34677 & 4.76765 & 1.2984 & 4.97814 & 2.42089 \\
+BA & Components only & 512 & greenonly(100) & 90 & 1.15481 & 1.10013 & 1.18354 & 1.06962 & 1.2801 & 0.0834037 \\
+BA & Components only & 512 & networkonly(100) & 90 & 2.46572 & 2.25928 & 2.92379 & 1.89168 & 3.77446 & 0.664514 \\
+BA & Components only & 512 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components + network & 16 & balanced(100) & 72 & 1.35706 & 1.20093 & 1.73588 & 1 & 3.21103 & 0.534949 \\
+ER & Components + network & 16 & capacityonly(100) & 72 & 1.64508 & 1.21313 & 2.26952 & 1 & 4.41718 & 1.0564 \\
+ER & Components + network & 16 & greenonly(100) & 72 & 2.59455 & 1.83845 & 3.57351 & 1.13538 & 8.69141 & 1.73506 \\
+ER & Components + network & 16 & networkonly(100) & 72 & 1.60608 & 1.43852 & 1.87633 & 1.09177 & 2.61852 & 0.437811 \\
+ER & Components + network & 16 & optimum & 72 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components + network & 32 & balanced(100) & 73 & 1.39848 & 1.15079 & 1.97019 & 1 & 3.65234 & 0.819399 \\
+ER & Components + network & 32 & capacityonly(100) & 73 & 1.67192 & 1.27891 & 2.61076 & 1 & 4.73059 & 1.33185 \\
+ER & Components + network & 32 & greenonly(100) & 73 & 3.02073 & 2.09335 & 4.98505 & 1.32116 & 11.695 & 2.8917 \\
+ER & Components + network & 32 & networkonly(100) & 73 & 1.81228 & 1.55888 & 2.60123 & 1.28035 & 6.14561 & 1.04236 \\
+ER & Components + network & 32 & optimum & 73 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components + network & 64 & balanced(100) & 65 & 1.6283 & 1.08089 & 2.68252 & 1 & 3.7572 & 1.60163 \\
+ER & Components + network & 64 & capacityonly(100) & 65 & 3.48644 & 2.97196 & 3.72864 & 2.25771 & 6.12835 & 0.75668 \\
+ER & Components + network & 64 & greenonly(100) & 65 & 5.14088 & 3.39044 & 7.77303 & 2.12892 & 14.2744 & 4.38259 \\
+ER & Components + network & 64 & networkonly(100) & 65 & 2.68529 & 2.22424 & 3.12299 & 1.4477 & 6.44165 & 0.898749 \\
+ER & Components + network & 64 & optimum & 65 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components + network & 128 & balanced(100) & 60 & 1.4439 & 1.21255 & 2.34793 & 1 & 4.08422 & 1.13538 \\
+ER & Components + network & 128 & capacityonly(100) & 60 & 2.55342 & 1.84219 & 3.05709 & 1.31061 & 3.82879 & 1.2149 \\
+ER & Components + network & 128 & greenonly(100) & 60 & 5.07369 & 3.97717 & 7.69818 & 2.47778 & 26.6198 & 3.72101 \\
+ER & Components + network & 128 & networkonly(100) & 60 & 2.58725 & 2.22799 & 2.88944 & 1.51552 & 5.4178 & 0.661449 \\
+ER & Components + network & 128 & optimum & 60 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components + network & 256 & balanced(100) & 59 & 1.50033 & 1.20917 & 1.91904 & 1 & 2.78918 & 0.70987 \\
+ER & Components + network & 256 & capacityonly(100) & 59 & 2.52593 & 1.87923 & 4.64628 & 1.48202 & 5.52649 & 2.76705 \\
+ER & Components + network & 256 & greenonly(100) & 59 & 6.99159 & 4.69699 & 13.4845 & 2.3419 & 49.9338 & 8.78748 \\
+ER & Components + network & 256 & networkonly(100) & 59 & 2.75177 & 1.86397 & 3.22521 & 1.485 & 6.53352 & 1.36124 \\
+ER & Components + network & 256 & optimum & 59 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components + network & 512 & balanced(100) & 59 & 1.40923 & 1.09991 & 2.22902 & 1 & 4.37937 & 1.12911 \\
+ER & Components + network & 512 & capacityonly(100) & 59 & 2.14152 & 1.83425 & 3.91495 & 1.02796 & 4.67098 & 2.0807 \\
+ER & Components + network & 512 & greenonly(100) & 59 & 7.71452 & 5.18307 & 12.9961 & 2.43787 & 33.1365 & 7.81305 \\
+ER & Components + network & 512 & networkonly(100) & 59 & 2.56695 & 2.0894 & 2.98322 & 1.55115 & 5.43029 & 0.893822 \\
+ER & Components + network & 512 & optimum & 59 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components only & 16 & balanced(100) & 90 & 1.63497 & 1.46788 & 1.84615 & 1.1543 & 2.79165 & 0.378271 \\
+ER & Components only & 16 & capacityonly(100) & 90 & 2.23401 & 1.62895 & 3.52227 & 1.32317 & 4.85788 & 1.89332 \\
+ER & Components only & 16 & greenonly(100) & 90 & 1.11182 & 1.09582 & 1.16608 & 1.03114 & 1.27014 & 0.0702634 \\
+ER & Components only & 16 & networkonly(100) & 90 & 1.82101 & 1.398 & 2.1116 & 1.18524 & 2.90961 & 0.7136 \\
+ER & Components only & 16 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components only & 32 & balanced(100) & 90 & 1.5061 & 1.41152 & 2.34031 & 1.10943 & 5.09484 & 0.928794 \\
+ER & Components only & 32 & capacityonly(100) & 90 & 2.37098 & 1.50727 & 3.24608 & 1.41152 & 5.12245 & 1.73881 \\
+ER & Components only & 32 & greenonly(100) & 90 & 1.18742 & 1.12571 & 1.24259 & 1.03222 & 1.3274 & 0.116875 \\
+ER & Components only & 32 & networkonly(100) & 90 & 2.03268 & 1.64008 & 2.5773 & 1.23241 & 4.89247 & 0.93722 \\
+ER & Components only & 32 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components only & 64 & balanced(100) & 90 & 1.7141 & 1.28691 & 3.43611 & 1.18714 & 4.17879 & 2.1492 \\
+ER & Components only & 64 & capacityonly(100) & 90 & 4.11647 & 3.52246 & 4.43987 & 3.12888 & 6.60371 & 0.917411 \\
+ER & Components only & 64 & greenonly(100) & 90 & 1.16776 & 1.12374 & 1.20118 & 1.04109 & 1.31005 & 0.0774351 \\
+ER & Components only & 64 & networkonly(100) & 90 & 2.49857 & 2.1844 & 3.00409 & 1.61771 & 3.93821 & 0.819686 \\
+ER & Components only & 64 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components only & 128 & balanced(100) & 90 & 2.03187 & 1.68358 & 2.74686 & 1.2243 & 5.04093 & 1.06328 \\
+ER & Components only & 128 & capacityonly(100) & 90 & 3.31366 & 2.54156 & 3.92174 & 2.29715 & 4.42618 & 1.38018 \\
+ER & Components only & 128 & greenonly(100) & 90 & 1.14192 & 1.09728 & 1.21207 & 1.02546 & 1.30384 & 0.114784 \\
+ER & Components only & 128 & networkonly(100) & 90 & 2.70413 & 2.2713 & 3.48594 & 1.90709 & 5.00966 & 1.21464 \\
+ER & Components only & 128 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components only & 256 & balanced(100) & 90 & 1.8669 & 1.53093 & 2.49616 & 1.21669 & 2.975 & 0.965229 \\
+ER & Components only & 256 & capacityonly(100) & 90 & 2.75361 & 2.37743 & 5.08088 & 2.04768 & 6.20766 & 2.70345 \\
+ER & Components only & 256 & greenonly(100) & 90 & 1.16326 & 1.12956 & 1.21179 & 1.07705 & 1.22511 & 0.0822303 \\
+ER & Components only & 256 & networkonly(100) & 90 & 2.64622 & 2.07709 & 3.35197 & 1.5261 & 4.84375 & 1.27488 \\
+ER & Components only & 256 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+ER & Components only & 512 & balanced(100) & 90 & 1.59299 & 1.34499 & 2.55759 & 1.23773 & 4.80319 & 1.2126 \\
+ER & Components only & 512 & capacityonly(100) & 90 & 2.5355 & 2.42857 & 4.79298 & 1.29332 & 4.9994 & 2.36441 \\
+ER & Components only & 512 & greenonly(100) & 90 & 1.14574 & 1.12383 & 1.21874 & 1.06781 & 1.29716 & 0.0949118 \\
+ER & Components only & 512 & networkonly(100) & 90 & 2.53668 & 2.20702 & 2.96908 & 1.68283 & 4.14892 & 0.762066 \\
+ER & Components only & 512 & optimum & 90 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components + network & 16 & balanced(100) & 30 & 1.40882 & 1.1403 & 1.76335 & 1 & 3.52629 & 0.623044 \\
+Online Boutique & Components + network & 16 & capacityonly(100) & 30 & 1.73586 & 1.40961 & 2.54974 & 1 & 4.78916 & 1.14013 \\
+Online Boutique & Components + network & 16 & greenonly(100) & 30 & 2.84784 & 2.1471 & 4.37898 & 1.13342 & 8.35167 & 2.23188 \\
+Online Boutique & Components + network & 16 & networkonly(100) & 30 & 1.51417 & 1.38905 & 1.77326 & 1.25856 & 3.68369 & 0.384211 \\
+Online Boutique & Components + network & 16 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components + network & 32 & balanced(100) & 30 & 1.64717 & 1.35226 & 2.33034 & 1 & 3.81438 & 0.97808 \\
+Online Boutique & Components + network & 32 & capacityonly(100) & 30 & 2.12233 & 1.46637 & 2.92085 & 1.23631 & 3.57943 & 1.45448 \\
+Online Boutique & Components + network & 32 & greenonly(100) & 30 & 3.75589 & 2.80274 & 6.02638 & 1.93996 & 12.094 & 3.22363 \\
+Online Boutique & Components + network & 32 & networkonly(100) & 30 & 2.2205 & 1.77805 & 2.95505 & 1.23463 & 7.6558 & 1.177 \\
+Online Boutique & Components + network & 32 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components + network & 64 & balanced(100) & 30 & 1.63129 & 1.09567 & 3.31144 & 1 & 3.69235 & 2.21577 \\
+Online Boutique & Components + network & 64 & capacityonly(100) & 30 & 3.76734 & 3.4853 & 3.80827 & 2.79024 & 5.89414 & 0.322973 \\
+Online Boutique & Components + network & 64 & greenonly(100) & 30 & 6.36496 & 4.42669 & 8.6257 & 2.23805 & 17.283 & 4.19901 \\
+Online Boutique & Components + network & 64 & networkonly(100) & 30 & 2.93961 & 2.6303 & 3.50124 & 1.74733 & 5.90737 & 0.870932 \\
+Online Boutique & Components + network & 64 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components + network & 128 & balanced(100) & 30 & 1.78121 & 1.24984 & 2.50916 & 1 & 3.85444 & 1.25932 \\
+Online Boutique & Components + network & 128 & capacityonly(100) & 30 & 2.6714 & 2.24684 & 3.33855 & 1.62258 & 3.83783 & 1.09171 \\
+Online Boutique & Components + network & 128 & greenonly(100) & 30 & 6.8846 & 5.1375 & 11.1353 & 3.45595 & 42.8568 & 5.99776 \\
+Online Boutique & Components + network & 128 & networkonly(100) & 30 & 2.68268 & 2.32213 & 3.09598 & 1.28194 & 8.15313 & 0.773857 \\
+Online Boutique & Components + network & 128 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components + network & 256 & balanced(100) & 30 & 1.5995 & 1.26802 & 2.54894 & 1.09967 & 2.91985 & 1.28092 \\
+Online Boutique & Components + network & 256 & capacityonly(100) & 30 & 2.7407 & 2.3299 & 4.64628 & 1.8696 & 6.05383 & 2.31639 \\
+Online Boutique & Components + network & 256 & greenonly(100) & 30 & 9.74482 & 6.83151 & 20.1532 & 2.76379 & 82.7002 & 13.3217 \\
+Online Boutique & Components + network & 256 & networkonly(100) & 30 & 2.77681 & 1.86997 & 3.2356 & 1.54853 & 6.52344 & 1.36563 \\
+Online Boutique & Components + network & 256 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components + network & 512 & balanced(100) & 30 & 1.40923 & 1.14233 & 2.26228 & 1 & 4.43791 & 1.11995 \\
+Online Boutique & Components + network & 512 & capacityonly(100) & 30 & 2.15972 & 1.99136 & 4.54533 & 1.14413 & 4.67098 & 2.55397 \\
+Online Boutique & Components + network & 512 & greenonly(100) & 30 & 9.44071 & 6.53065 & 16.0956 & 3.55438 & 51.969 & 9.56498 \\
+Online Boutique & Components + network & 512 & networkonly(100) & 30 & 2.76662 & 2.03917 & 3.09866 & 1.52408 & 4.70655 & 1.05949 \\
+Online Boutique & Components + network & 512 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components only & 16 & balanced(100) & 30 & 1.55379 & 1.50279 & 2.02262 & 1.2822 & 2.24417 & 0.519824 \\
+Online Boutique & Components only & 16 & capacityonly(100) & 30 & 2.24872 & 2.23555 & 4.05662 & 1.54538 & 5.31855 & 1.82107 \\
+Online Boutique & Components only & 16 & greenonly(100) & 30 & 1.08382 & 1.05706 & 1.12461 & 1.03531 & 1.34869 & 0.0675432 \\
+Online Boutique & Components only & 16 & networkonly(100) & 30 & 1.9084 & 1.42806 & 2.17804 & 1.24551 & 2.55401 & 0.749981 \\
+Online Boutique & Components only & 16 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components only & 32 & balanced(100) & 30 & 1.52203 & 1.48933 & 2.5465 & 1.16004 & 5.123 & 1.05717 \\
+Online Boutique & Components only & 32 & capacityonly(100) & 30 & 2.55476 & 1.52203 & 3.37477 & 1.48933 & 5.15746 & 1.85274 \\
+Online Boutique & Components only & 32 & greenonly(100) & 30 & 1.12643 & 1.10193 & 1.27379 & 1.01768 & 1.40178 & 0.171862 \\
+Online Boutique & Components only & 32 & networkonly(100) & 30 & 2.26522 & 1.84568 & 2.92957 & 1.36725 & 4.86627 & 1.08389 \\
+Online Boutique & Components only & 32 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components only & 64 & balanced(100) & 30 & 1.73891 & 1.26962 & 3.87475 & 1.19468 & 4.26852 & 2.60513 \\
+Online Boutique & Components only & 64 & capacityonly(100) & 30 & 4.25098 & 4.00824 & 4.41143 & 3.58454 & 6.52899 & 0.403185 \\
+Online Boutique & Components only & 64 & greenonly(100) & 30 & 1.12146 & 1.05557 & 1.14659 & 1.01917 & 1.19758 & 0.0910216 \\
+Online Boutique & Components only & 64 & networkonly(100) & 30 & 2.48152 & 2.2681 & 3.42759 & 1.78478 & 3.97614 & 1.15949 \\
+Online Boutique & Components only & 64 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components only & 128 & balanced(100) & 30 & 2.01026 & 1.4901 & 3.25527 & 1.27991 & 5.00549 & 1.76517 \\
+Online Boutique & Components only & 128 & capacityonly(100) & 30 & 3.50396 & 2.5278 & 3.88187 & 2.36331 & 4.43052 & 1.35406 \\
+Online Boutique & Components only & 128 & greenonly(100) & 30 & 1.13738 & 1.06376 & 1.27034 & 1.01511 & 1.30805 & 0.206578 \\
+Online Boutique & Components only & 128 & networkonly(100) & 30 & 2.79552 & 2.35663 & 3.53162 & 1.52062 & 4.98841 & 1.17499 \\
+Online Boutique & Components only & 128 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components only & 256 & balanced(100) & 30 & 1.82048 & 1.42047 & 2.62792 & 1.26044 & 2.9452 & 1.20745 \\
+Online Boutique & Components only & 256 & capacityonly(100) & 30 & 2.77503 & 2.43131 & 5.28821 & 2.0847 & 6.43091 & 2.8569 \\
+Online Boutique & Components only & 256 & greenonly(100) & 30 & 1.14949 & 1.08456 & 1.15264 & 1.07452 & 1.27044 & 0.0680828 \\
+Online Boutique & Components only & 256 & networkonly(100) & 30 & 2.54821 & 1.90858 & 3.12053 & 1.54652 & 3.71017 & 1.21195 \\
+Online Boutique & Components only & 256 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+Online Boutique & Components only & 512 & balanced(100) & 30 & 1.62167 & 1.32205 & 2.66923 & 1.26664 & 4.8444 & 1.34718 \\
+Online Boutique & Components only & 512 & capacityonly(100) & 30 & 2.54511 & 2.52235 & 4.90543 & 1.31661 & 5.00299 & 2.38308 \\
+Online Boutique & Components only & 512 & greenonly(100) & 30 & 1.07927 & 1.07219 & 1.21953 & 1.05712 & 1.23201 & 0.147341 \\
+Online Boutique & Components only & 512 & networkonly(100) & 30 & 2.34655 & 2.23736 & 3.00145 & 1.70941 & 3.59468 & 0.764091 \\
+Online Boutique & Components only & 512 & optimum & 30 & 1 & 1 & 1 & 1 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

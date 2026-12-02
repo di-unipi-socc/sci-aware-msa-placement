@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument(
         "--optimum",
         type=Path,
-        default=parquets / "network-sci-optimum-v1" / "raw-sci-aware.parquet",
+        default=parquets / "network-sci-optimum-v2" / "raw-sci-aware.parquet",
     )
     parser.add_argument(
         "--output",

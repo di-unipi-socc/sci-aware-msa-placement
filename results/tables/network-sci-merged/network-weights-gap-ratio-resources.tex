@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering
+\caption{SCI / optimum [×] by weight combination, network topology, network size, scope — service order: resources. N, median, quartiles, range and IQR of the plotted values; unlisted dimensions are pooled.}
+\label{tab:network-weights-gap-ratio-resources}
+\begin{tabular}{lllllllllll}
+\toprule
+network\_topology & infrastructure\_size & heuristic\_label & scope\_label & N & Median & Q1 & Q3 & Min & Max & IQR \\
+\midrule
+BA & 16 & balanced(100) & Components + network & 64 & 1.6914 & 1.42728 & 1.94756 & 1 & 2.88791 & 0.520276 \\
+BA & 16 & balanced(100) & Components only & 70 & 1.61973 & 1.48076 & 1.79016 & 1.1848 & 2.43614 & 0.309395 \\
+BA & 32 & balanced(100) & Components + network & 64 & 1.99473 & 1.40078 & 2.49297 & 1 & 4.60389 & 1.09219 \\
+BA & 32 & balanced(100) & Components only & 70 & 1.50727 & 1.42299 & 2.37097 & 1.22545 & 5.15746 & 0.947983 \\
+BA & 64 & balanced(100) & Components + network & 60 & 2.29453 & 1.60459 & 3.11759 & 1 & 5.00403 & 1.513 \\
+BA & 64 & balanced(100) & Components only & 70 & 1.98685 & 1.25813 & 3.5571 & 1.17855 & 4.26141 & 2.29897 \\
+BA & 128 & balanced(100) & Components + network & 55 & 1.27058 & 1.14513 & 1.57242 & 1 & 4.1309 & 0.427298 \\
+BA & 128 & balanced(100) & Components only & 70 & 1.80412 & 1.73346 & 2.43697 & 1.2243 & 3.83218 & 0.703513 \\
+BA & 256 & balanced(100) & Components + network & 54 & 1.74805 & 1.33696 & 2.35249 & 1.08875 & 3.17745 & 1.01553 \\
+BA & 256 & balanced(100) & Components only & 70 & 1.94661 & 1.62586 & 2.75877 & 1.37884 & 3.01484 & 1.13291 \\
+BA & 512 & balanced(100) & Components + network & 52 & 1.81839 & 1 & 2.30055 & 1 & 3.97572 & 1.30055 \\
+BA & 512 & balanced(100) & Components only & 70 & 2.05786 & 1.28092 & 2.65938 & 1.23737 & 4.23666 & 1.37846 \\
+ER & 16 & balanced(100) & Components + network & 62 & 1.5362 & 1.31738 & 1.78073 & 1.06625 & 2.76301 & 0.46335 \\
+ER & 16 & balanced(100) & Components only & 70 & 1.5938 & 1.49893 & 1.84304 & 1.11298 & 3.38503 & 0.344109 \\
+ER & 32 & balanced(100) & Components + network & 62 & 1.80723 & 1.38788 & 2.24076 & 1 & 3.02898 & 0.852873 \\
+ER & 32 & balanced(100) & Components only & 70 & 2.27655 & 1.34873 & 2.61881 & 1.12374 & 3.42349 & 1.27009 \\
+ER & 64 & balanced(100) & Components + network & 57 & 1.63129 & 1.09567 & 2.92516 & 1 & 3.42799 & 1.82949 \\
+ER & 64 & balanced(100) & Components only & 70 & 1.69219 & 1.26132 & 3.47483 & 1.1956 & 4.26141 & 2.21351 \\
+ER & 128 & balanced(100) & Components + network & 50 & 1.7778 & 1.3632 & 2.71611 & 1 & 3.78066 & 1.35291 \\
+ER & 128 & balanced(100) & Components only & 70 & 2.1419 & 1.80735 & 3.29787 & 1.37587 & 4.21019 & 1.49052 \\
+ER & 256 & balanced(100) & Components + network & 49 & 1.485 & 1.15946 & 1.5995 & 1.01268 & 2.92493 & 0.440036 \\
+ER & 256 & balanced(100) & Components only & 70 & 1.82048 & 1.41523 & 2.24103 & 1.21669 & 2.95313 & 0.825798 \\
+ER & 512 & balanced(100) & Components + network & 49 & 1.13063 & 1.09805 & 1.19656 & 1 & 2.22941 & 0.098518 \\
+ER & 512 & balanced(100) & Components only & 70 & 1.35909 & 1.30228 & 1.46603 & 1.24845 & 2.40473 & 0.163753 \\
+IAAG & 16 & balanced(100) & Components + network & 66 & 1.57613 & 1.26751 & 1.8239 & 1 & 4.21701 & 0.556386 \\
+IAAG & 16 & balanced(100) & Components only & 70 & 1.70481 & 1.53871 & 2.11916 & 1.19313 & 3.0148 & 0.580444 \\
+IAAG & 32 & balanced(100) & Components + network & 67 & 1.42311 & 1.14551 & 2.07011 & 1 & 4.65507 & 0.924599 \\
+IAAG & 32 & balanced(100) & Components only & 70 & 1.50727 & 1.42299 & 1.84153 & 1.27184 & 2.57567 & 0.418546 \\
+IAAG & 64 & balanced(100) & Components + network & 64 & 1.98288 & 1.09567 & 2.7239 & 1 & 3.68974 & 1.62823 \\
+IAAG & 64 & balanced(100) & Components only & 70 & 1.73874 & 1.27439 & 3.30784 & 1.1956 & 3.99144 & 2.03345 \\
+IAAG & 128 & balanced(100) & Components + network & 60 & 1.61345 & 1.24984 & 3.00142 & 1 & 8.94963 & 1.75158 \\
+IAAG & 128 & balanced(100) & Components only & 70 & 2.13542 & 1.40445 & 2.51358 & 1.2243 & 5.00927 & 1.10913 \\
+IAAG & 256 & balanced(100) & Components + network & 56 & 1.66316 & 1.18179 & 2.01528 & 1 & 8.06837 & 0.833484 \\
+IAAG & 256 & balanced(100) & Components only & 70 & 1.982 & 1.41523 & 2.18215 & 1.21669 & 2.81448 & 0.766913 \\
+IAAG & 512 & balanced(100) & Components + network & 52 & 2.23499 & 1.26614 & 2.81614 & 1.10178 & 7.75994 & 1.54999 \\
+IAAG & 512 & balanced(100) & Components only & 70 & 2.49837 & 1.51015 & 3.00132 & 1.25858 & 4.85174 & 1.49117 \\
+\bottomrule
+\end{tabular}
+\end{table}

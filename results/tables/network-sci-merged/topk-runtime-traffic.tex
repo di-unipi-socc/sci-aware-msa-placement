@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{Placement time [s] by K, Heuristic, Services, Scope — median and IQR — service order: traffic. N, median, quartiles, range and IQR of the plotted values; unlisted dimensions are pooled.}
+\label{tab:topk-runtime-traffic}
+\begin{tabular}{lllllllllll}
+\toprule
+heuristic\_name & application\_size & top\_k & scope\_label & N & Median & Q1 & Q3 & Min & Max & IQR \\
+\midrule
+balanced & 10 & 100 & Components + network & 540 & 0.0672498 & 0.0445731 & 0.191866 & 0.0301041 & 0.739206 & 0.147293 \\
+balanced & 10 & 100 & Components only & 540 & 0.0672498 & 0.0445731 & 0.191866 & 0.0301041 & 0.739206 & 0.147293 \\
+balanced & 20 & 100 & Components + network & 360 & 0.118735 & 0.0925726 & 0.238076 & 0.0781753 & 0.818345 & 0.145503 \\
+balanced & 20 & 100 & Components only & 360 & 0.118735 & 0.0925726 & 0.238076 & 0.0781753 & 0.818345 & 0.145503 \\
+balanced & 40 & 100 & Components + network & 360 & 0.404993 & 0.242504 & 0.546729 & 0.199757 & 1.18353 & 0.304226 \\
+balanced & 40 & 100 & Components only & 360 & 0.404993 & 0.242504 & 0.546729 & 0.199757 & 1.18353 & 0.304226 \\
+capacityonly & 10 & 100 & Components + network & 540 & 0.0530378 & 0.043029 & 0.13818 & 0.0291849 & 0.499298 & 0.0951513 \\
+capacityonly & 10 & 100 & Components only & 540 & 0.0530378 & 0.043029 & 0.13818 & 0.0291849 & 0.499298 & 0.0951513 \\
+capacityonly & 20 & 100 & Components + network & 360 & 0.102163 & 0.0894115 & 0.183299 & 0.0770937 & 0.531616 & 0.0938872 \\
+capacityonly & 20 & 100 & Components only & 360 & 0.102163 & 0.0894115 & 0.183299 & 0.0770937 & 0.531616 & 0.0938872 \\
+capacityonly & 40 & 100 & Components + network & 360 & 0.399403 & 0.228155 & 0.525852 & 0.193548 & 0.939951 & 0.297697 \\
+capacityonly & 40 & 100 & Components only & 360 & 0.399403 & 0.228155 & 0.525852 & 0.193548 & 0.939951 & 0.297697 \\
+greenonly & 10 & 100 & Components + network & 540 & 0.0529718 & 0.0438989 & 0.0976615 & 0.0298417 & 0.346269 & 0.0537626 \\
+greenonly & 10 & 100 & Components only & 540 & 0.0529718 & 0.0438989 & 0.0976615 & 0.0298417 & 0.346269 & 0.0537626 \\
+greenonly & 20 & 100 & Components + network & 360 & 0.110264 & 0.0970069 & 0.151408 & 0.0791774 & 0.424667 & 0.0544007 \\
+greenonly & 20 & 100 & Components only & 360 & 0.110264 & 0.0970069 & 0.151408 & 0.0791774 & 0.424667 & 0.0544007 \\
+greenonly & 40 & 100 & Components + network & 360 & 0.398263 & 0.240515 & 0.451301 & 0.202298 & 0.745504 & 0.210785 \\
+greenonly & 40 & 100 & Components only & 360 & 0.398263 & 0.240515 & 0.451301 & 0.202298 & 0.745504 & 0.210785 \\
+networkonly & 10 & 100 & Components + network & 540 & 0.0531974 & 0.0427568 & 0.0953867 & 0.0293328 & 0.376408 & 0.05263 \\
+networkonly & 10 & 100 & Components only & 540 & 0.0531974 & 0.0427568 & 0.0953867 & 0.0293328 & 0.376408 & 0.05263 \\
+networkonly & 20 & 100 & Components + network & 360 & 0.103991 & 0.0929126 & 0.144874 & 0.0765163 & 0.425748 & 0.051961 \\
+networkonly & 20 & 100 & Components only & 360 & 0.103991 & 0.0929126 & 0.144874 & 0.0765163 & 0.425748 & 0.051961 \\
+networkonly & 40 & 100 & Components + network & 360 & 0.397874 & 0.226458 & 0.461034 & 0.198654 & 0.744399 & 0.234576 \\
+networkonly & 40 & 100 & Components only & 360 & 0.397874 & 0.226458 & 0.461034 & 0.198654 & 0.744399 & 0.234576 \\
+\bottomrule
+\end{tabular}
+\end{table}
