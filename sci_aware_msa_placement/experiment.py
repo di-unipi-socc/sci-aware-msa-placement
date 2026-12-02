@@ -119,8 +119,10 @@ class Experiment:
             for path in (config.PLACEMENT_PL, app_path, infra_path):
                 prolog.query(f"consult('{path.as_posix()}').")
             if placement is None:
+                order = self.parameters.get("service_order", "resources")
+                mode = f"ordered({order},{self.parameters['heuristic']})"
                 prefix = (
-                    f"timedPlacement({self.parameters['heuristic']},"
+                    f"timedPlacement({mode},"
                     f"{self.parameters['scope']},{application},P,_,N,Time),"
                 )
             else:

@@ -12,9 +12,9 @@ PROLOG_DIR = PROJECT_ROOT / "prolog"
 PLACEMENT_PL = PROLOG_DIR / "placement.pl"
 
 # Execution
-EXPERIMENT_NAME = "network-sci-heuristics-v2"
+EXPERIMENT_NAME = "network-sci-heuristics-v3"
 RAY_ADDRESS = "auto"
-CPUS_PER_TRIAL = 16
+CPUS_PER_TRIAL = 4
 TIMEOUT_SECONDS = 1800
 ENCODING = "utf-8"
 RESUME_EXPERIMENT = True
@@ -39,34 +39,20 @@ INFRASTRUCTURE_TOPOLOGIES = [
 ]
 INFRASTRUCTURE_DENSITIES = ["sparse", "medium", "dense"]
 TOP_K_VALUES = [1, 100, 1000]
-NETWORK_WEIGHTS = [
-    (0.33, 0.33, 0.34),
-    (0.60, 0.20, 0.20),
-    (0.20, 0.60, 0.20),
-    (0.20, 0.20, 0.60),
-]
-# HEURISTICS = ["optimum"]
+SERVICE_ORDERS = ["resources", "traffic"]
+# For a MILP-only run, use HEURISTICS = ["optimum"] and its experiment name.
 HEURISTICS = [
-    # "optimum",
-    *(f"capacityonly({k})" for k in TOP_K_VALUES),
-    *(f"greenonly({k})" for k in TOP_K_VALUES),
-    *(
-        f"networkaware({greenness},{capacity},{centrality})"
-        for greenness, capacity, centrality in NETWORK_WEIGHTS
-    ),
-    # "scigreedy",
-    # "scilocalsearch",
+    f"{name}({k})"
+    for name in ["greenonly", "capacityonly", "networkonly", "balanced"]
+    for k in TOP_K_VALUES
 ]
+# Custom weights can be added as weighted(K,greenness,capacity,closeness).
 SCOPES = ["components_only", "components_and_network"]
-SCOPE_DEPENDENT_HEURISTICS = {"optimum", "scigreedy", "scilocalsearch"}
 PLACEMENT_CONFIGS = [
-    {"heuristic": heuristic, "scope": scope}
+    {"heuristic": heuristic, "scope": scope, "service_order": order}
     for heuristic in HEURISTICS
-    for scope in (
-        SCOPES
-        if heuristic in SCOPE_DEPENDENT_HEURISTICS
-        else ["components_and_network"]
-    )
+    for order in ([None] if heuristic == "optimum" else SERVICE_ORDERS)
+    for scope in (SCOPES if heuristic == "optimum" else ["components_and_network"])
 ]
 ROUTE_PROFILES = [
     {
@@ -124,7 +110,8 @@ DEBUG_CONFIG = {
     "application": APPLICATIONS[0],
     "infrastructure_size": 16,
     "infrastructure_graph": FIXED_INFRASTRUCTURE_GRAPHS[0],
-    "heuristic": "networkaware(0.33,0.33,0.34)",
+    "heuristic": "balanced(100)",
+    "service_order": "resources",
     "scope": "components_and_network",
     "route_profile": ROUTE_PROFILES[0],
     "include_network_embodied": INCLUDE_NETWORK_EMBODIED,

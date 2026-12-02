@@ -101,10 +101,21 @@ nodeCount(NodeCount) :-
     length(Nodes, NodeCount).
 
 nodeScore(Greenness, Capacity, Centrality, N, Score) :-
-    greenScore(N, GreenScore),
-    capacityScore(N, CapacityScore),
-    centralityScore(N, CentralityScore),
-    Score is Greenness * GreenScore + Capacity * CapacityScore + Centrality * CentralityScore.
+    node(N, _, _, _, _, _),
+    weightedNodeScore(Greenness, greenness, N, GreenScore),
+    weightedNodeScore(Capacity, capacity, N, CapacityScore),
+    weightedNodeScore(Centrality, closeness, N, CentralityScore),
+    Score is GreenScore + CapacityScore + CentralityScore.
+
+weightedNodeScore(Weight, _, _, 0) :- Weight =:= 0.
+weightedNodeScore(Weight, Metric, N, Score) :-
+    Weight > 0,
+    nodeMetric(Metric, N, Value),
+    Score is Weight * Value.
+
+nodeMetric(greenness, N, Score) :- greenScore(N, Score).
+nodeMetric(capacity, N, Score) :- capacityScore(N, Score).
+nodeMetric(closeness, N, Score) :- centralityScore(N, Score).
 
 normalizedLowerScore(Value, Values, Score) :-
     min_list(Values, Min), max_list(Values, Max),

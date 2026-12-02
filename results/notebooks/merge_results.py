@@ -5,12 +5,13 @@ Run with the default paths from the project root:
 
 Or specify different paths:
     uv run python results/notebooks/merge_results.py \
-        --heuristics results/parquets/network-sci-heuristics-v1/raw-sci-aware.parquet \
+        --heuristics results/parquets/network-sci-heuristics-v3/raw-sci-aware.parquet \
         --optimum results/parquets/network-sci-optimum-v1/raw-sci-aware.parquet \
         --output results/parquets/network-sci-merged/raw-sci-aware.parquet
 
-Inputs must use the same generators and global experimental parameters. Both
-scopes remain distinct. Failed or uncertified MILP rows are retained for analysis
+Inputs must use the same generators and global experimental parameters.
+Service orders remain distinct and reuse the same certified MILP references.
+Both scopes remain distinct. Failed or uncertified MILP rows remain available
 but never used as optimum references. Unmatched configurations have null gaps.
 """
 
@@ -19,18 +20,25 @@ from pathlib import Path
 
 import pandas as pd
 
-from sci_aware_msa_placement.main import CONFIG_COLUMNS, SCI_COLUMNS, attach_optima
+from sci_aware_msa_placement.main import (
+    CONFIG_COLUMNS,
+    SCI_COLUMNS,
+    attach_optima,
+    with_heuristic_metadata,
+)
 
 
 def merge_results(heuristics: pd.DataFrame, optimum: pd.DataFrame) -> pd.DataFrame:
     """Keep both runs and attach certified optima by the full configuration."""
+    heuristics = with_heuristic_metadata(heuristics)
+    optimum = with_heuristic_metadata(optimum)
     keys = list(CONFIG_COLUMNS.values())
     required = {*keys, *SCI_COLUMNS, "success", "solver_status", "placement"}
     for name, frame in (("heuristics", heuristics), ("optimum", optimum)):
         missing = required.difference(frame.columns)
         if missing:
             raise ValueError(f"{name}: missing columns {sorted(missing)}")
-        if frame[keys].isna().any().any():
+        if frame[[key for key in keys if key != "service_order"]].isna().any().any():
             raise ValueError(f"{name}: configuration contains null values")
         if frame.duplicated(keys).any():
             raise ValueError(f"{name}: duplicate trial configurations")
@@ -57,7 +65,7 @@ def main() -> None:
     parser.add_argument(
         "--heuristics",
         type=Path,
-        default=parquets / "network-sci-heuristics-v2" / "raw-sci-aware.parquet",
+        default=parquets / "network-sci-heuristics-v3" / "raw-sci-aware.parquet",
     )
     parser.add_argument(
         "--optimum",

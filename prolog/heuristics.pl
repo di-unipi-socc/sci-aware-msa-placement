@@ -5,24 +5,25 @@ placement(Mode, Scope, App, P, SCI, Nodes) :-
     placementSCI(Scope, App, P, SCI),
     involvedNodes(P, Nodes).
 
-heuristicPlacement(capacityonly(K), _, App, P) :-
-    servicesByRequirement(App, Services),
-    nodesByCapacity(Nodes),
-    bestOfFirstKPlacements(K, App, Services, Nodes, P).
-heuristicPlacement(greenonly(K), _, App, P) :-
-    servicesByRequirement(App, Services),
-    nodesByGreenness(Nodes),
-    bestOfFirstKPlacements(K, App, Services, Nodes, P).
-heuristicPlacement(networkaware(Greenness,Capacity,Centrality), _, App, P) :-
-    servicesByTraffic(App, Services),
+heuristicPlacement(Mode, _, App, P) :-
+    heuristicParameters(Mode, K, Order, Greenness, Capacity, Centrality),
+    servicesByOrder(Order, App, Services),
     nodesByCombinedScore(Greenness, Capacity, Centrality, Nodes),
-    once(eligiblePlacement(Services, Nodes, P)).
-heuristicPlacement(scigreedy, Scope, App, P) :-
-    greedyPlacement(Scope, App, P).
-heuristicPlacement(scilocalsearch, Scope, App, P) :-
-    greedyPlacement(Scope, App, InitialP),
-    placementSCI(Scope, App, InitialP, InitialSCI),
-    improvePlacement(Scope, App, InitialP, InitialSCI, P, _).
+    bestOfFirstKPlacements(K, App, Services, Nodes, P).
+
+heuristicParameters(ordered(Order,Mode), K, Order, Greenness, Capacity, Centrality) :-
+    heuristicWeights(Mode, K, Greenness, Capacity, Centrality).
+heuristicParameters(Mode, K, resources, Greenness, Capacity, Centrality) :-
+    heuristicWeights(Mode, K, Greenness, Capacity, Centrality).
+
+heuristicWeights(greenonly(K), K, 1, 0, 0).
+heuristicWeights(capacityonly(K), K, 0, 1, 0).
+heuristicWeights(networkonly(K), K, 0, 0, 1).
+heuristicWeights(balanced(K), K, 0.3, 0.3, 0.3).
+heuristicWeights(weighted(K,Greenness,Capacity,Centrality), K, Greenness, Capacity, Centrality).
+
+servicesByOrder(resources, App, Services) :- servicesByRequirement(App, Services).
+servicesByOrder(traffic, App, Services) :- servicesByTraffic(App, Services).
 
 servicesByRequirement(App, Services) :-
     application(App, Microservices, _),
@@ -39,16 +40,6 @@ servicesByTraffic(App, Services) :-
         Candidates),
     sort(1, @>=, Candidates, Sorted),
     findall(M, member(candidate(_,M), Sorted), Services).
-
-nodesByCapacity(Nodes) :-
-    findall(candidate(Score,N), capacityScore(N,Score), Candidates),
-    sort(1, @=<, Candidates, Sorted),
-    findall(N, member(candidate(_,N), Sorted), Nodes).
-
-nodesByGreenness(Nodes) :-
-    findall(candidate(Score,N), greenScore(N,Score), Candidates),
-    sort(1, @=<, Candidates, Sorted),
-    findall(N, member(candidate(_,N), Sorted), Nodes).
 
 nodesByCombinedScore(Greenness, Capacity, Centrality, Nodes) :-
     findall(candidate(Score,N), nodeScore(Greenness,Capacity,Centrality,N,Score), Candidates),
@@ -72,50 +63,6 @@ bestTotalSCIPlacement(App, [P|Placements], p(BestSCI,BestP), Best) :-
     SCI >= BestSCI,
     bestTotalSCIPlacement(App, Placements, p(BestSCI,BestP), Best).
 bestTotalSCIPlacement(_, [], Best, Best).
-
-greedyPlacement(Scope, App, P) :-
-    servicesByTraffic(App, Services),
-    greedyPlacement(Services, Scope, App, [], P).
-
-greedyPlacement([M|Ms], Scope, App, P, NewP) :-
-    microservice(M, RR, _),
-    findall(candidate(Cost,Tie,N),
-        (placementNode(N,P,RR),
-         greedyCost(Scope,App,[on(M,N)|P],Cost,Tie)),
-        Candidates),
-    sort(Candidates, [candidate(_,_,BestN)|_]),
-    greedyPlacement(Ms, Scope, App, [on(M,BestN)|P], NewP).
-greedyPlacement([], _, _, P, P).
-
-greedyCost(components_only, App, P, SCI, 0) :-
-    componentPlacementSCI(App, P, SCI).
-greedyCost(components_and_network, App, P, SCI, NetworkSCI) :-
-    componentPlacementSCI(App, P, ComponentSCI),
-    partialNetworkSCI(App, P, NetworkSCI),
-    SCI is ComponentSCI + NetworkSCI.
-
-improvePlacement(Scope, App, P, SCI, BestP, BestSCI) :-
-    bestMove(Scope, App, P, NewP, NewSCI),
-    NewSCI < SCI,
-    improvePlacement(Scope, App, NewP, NewSCI, BestP, BestSCI).
-improvePlacement(Scope, App, P, SCI, P, SCI) :-
-    bestMove(Scope, App, P, _, NewSCI),
-    NewSCI >= SCI.
-improvePlacement(Scope, App, P, SCI, P, SCI) :-
-    \+ bestMove(Scope, App, P, _, _).
-
-bestMove(Scope, App, P, BestP, BestSCI) :-
-    findall(move(SCI,NewP),
-        (movePlacement(P,NewP), placementSCI(Scope,App,NewP,SCI)),
-        Moves),
-    sort(Moves, [move(BestSCI,BestP)|_]).
-
-movePlacement(P, [on(M,NewN)|Rest]) :-
-    select(on(M,OldN), P, Rest),
-    microservice(M, RR, _),
-    node(NewN, _, _, _, _, _),
-    dif(OldN, NewN),
-    placementNode(NewN, Rest, RR).
 
 componentPlacementSCI(App, P, SCI) :-
     componentPlacementSCI(App, P, Operational, Embodied),

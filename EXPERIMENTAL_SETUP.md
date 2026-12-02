@@ -66,7 +66,7 @@ Co-located endpoints need no flow. Link capacities are not added: the Prolog
 model constrains node bandwidth, not physical-link aggregate traffic.
 This formulation avoids service-pair × node-pair product variables.
 
-`MILP_TIMEOUT_SECONDS = None` leaves SCIP without a time limit (default). A
+`MILP_TIMEOUT_SECONDS = None` leaves SCIP without a time limit. A
 positive value sets a solve limit in seconds. A timed-out incumbent is never
 used as a certified optimum. Relative and absolute MIP gap limits are zero;
 feasibility tolerance, objective scaling and thread count are in `config.py`.
@@ -88,18 +88,42 @@ saving an incumbent requires the solver to return normally.
 
 Five seeds, seven application configurations, six infrastructure sizes and
 three fixed network scenarios produce 630 generated instances. With two route
-profiles there are 1,260 case configurations. Each has 14 heuristic/scope trials
-and two optimum trials (one per scope): **20,160 trials**, comprising 17,640
-heuristic runs and 2,520 baseline runs. `capacityonly` and `greenonly` use
-K=1/100/1000; `networkaware` uses four configured weight triples; SCI-greedy and
-local search run under both scopes. Network-aware and top-k run once under the
-combined scope. No exhaustive enumeration is part of the experimental grid.
+profiles there are 1,260 case configurations. Each has four weighted top-k
+strategies, two static service orders and three independent K values:
+**30,240 heuristic runs**. Enabling `optimum` adds only two trials per case
+(one per scope): **2,520 baseline runs**, or **32,760 trials** when both groups
+are enabled. No exhaustive enumeration is part of the experimental grid.
+
+| Strategy | Greenness | Capacity | Closeness |
+|---|---:|---:|---:|
+| greenonly(K) | 1 | 0 | 0 |
+| capacityonly(K) | 0 | 1 | 0 |
+| networkonly(K) | 0 | 0 | 1 |
+| balanced(K) | 0.3 | 0.3 | 0.3 |
+
+All strategies share one top-k engine. The configurable generic form is
+`weighted(K,G,C,N)`. Scores and normalization formulas are unchanged; zero
+weights skip the unused metric. The node list is sorted by ascending weighted
+score. Service order is chosen once before placement enumeration: `resources`
+sorts descending normalized CPU/RAM/bandwidth demand; `traffic` sorts descending
+probability-weighted incident GB. These orderings are static, with no residual
+resource or traffic-score updates during search.
+
+Every heuristic minimizes total SCI among the first K eligible placements,
+with K=1/100/1000 executed independently. Both component-only and total SCI are
+available from the four saved contributions; changing the reported scope does
+not change heuristic candidate selection. MILP instead optimizes each scope
+separately. `networkonly` means closeness-only node ranking, not a network-only
+objective. The previous networkaware executable mode is replaced by balanced;
+legacy networkaware result metadata remain readable.
 
 A baseline is solved once per full case/scope, independently of heuristic
 trials. The final Parquet joins successful certified baseline rows to matching
 heuristic rows, including seed, app topology/size, infrastructure topology,
 density/size, route profile/coefficient, network-embodied setting and scope.
-No baseline is inferred from the best heuristic. In partial results, missing
+The `service_order` field distinguishes heuristic runs but is excluded from
+MILP reference keys: the same baseline applies to both orders. Baseline trials
+carry a null service order. No baseline is inferred from the best heuristic. In partial results, missing
 or failed baseline references remain null. Gap/ratio are computed only for
 available references. Negative gaps beyond numerical tolerance are rejected.
 The two `optimal_components_*_sci` totals are separate scope-specific minima;
@@ -108,17 +132,20 @@ the selected optimal SCI breakdown and placement always match the row's scope.
 ## Outputs and execution
 
 Run `uv sync`, start Ray and run `uv run experiments`. Restart a pre-existing
-Ray cluster after updating the code. The new name `network-sci-milp-v1` keeps
-Ray state separate from earlier runs. Resume settings remain configurable.
+Ray cluster after updating the code. The new heuristic name `network-sci-heuristics-v3` keeps
+Ray state separate from earlier runs and their older search spaces. Resume settings remain configurable.
 Generated Prolog inputs use trial-local temporary directories; debug inputs
 remain under `DEBUG_DIR`.
 
-Final output: `results/parquets/network-sci-milp-v1/raw-sci-aware.parquet`.
+Final output: `results/parquets/<EXPERIMENT_NAME>/raw-sci-aware.parquet`.
 Rows retain all four measured SCI contributions, execution status, placement,
-reference values and gaps. Optimum rows also retain solver version/status,
+reference values and gaps. Heuristic rows also record service order, K and the
+three explicit node-ranking weights, including pure green/capacity modes. Optimum rows also retain solver version/status,
 objective, bound, model/solve wall time, variable/constraint counts and search
 nodes. Heuristic `time` is Prolog CPU time; optimum `time` is model construction
 plus solver wall time. Do not interpret these clocks as identical measurements.
-The notebook uses this new experiment name and compares `optimum` with heuristics.
+The notebook reads the merged file and separates resource-order and traffic-order
+figures. Its MILP views reuse the same certified references for both orders;
+execution and failure counts never duplicate MILP trials.
 
 OR-Tools MIP documentation: https://developers.google.com/optimization/mip/mip_example

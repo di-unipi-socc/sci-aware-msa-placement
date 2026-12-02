@@ -20,6 +20,7 @@ CONFIG_COLUMNS = {
     "config/scenario/infrastructure_graph/topology": "infrastructure_topology",
     "config/scenario/infrastructure_graph/density": "infrastructure_density",
     "config/placement/heuristic": "heuristic",
+    "config/placement/service_order": "service_order",
     "config/placement/scope": "scope",
     "config/route_profile/name": "route_profile",
     "config/route_profile/operational_per_gb": "network_operational_per_gb",
@@ -74,32 +75,67 @@ def heuristic_parameters(heuristic: str) -> dict:
     name, raw_arguments = heuristic[:-1].split("(", maxsplit=1)
     arguments = raw_arguments.split(",")
     parameters["heuristic_name"] = name
-    if name in {"capacityonly", "greenonly"}:
-        parameters["top_k"] = int(arguments[0])
+    weight_columns = ("green_weight", "capacity_weight", "centrality_weight")
+    if name == "networkaware":
+        # Read historical Parquets; this mode is no longer an executable strategy.
+        weights = tuple(map(float, arguments))
     else:
-        (
-            parameters["green_weight"],
-            parameters["capacity_weight"],
-            parameters["centrality_weight"],
-        ) = map(float, arguments)
+        parameters["top_k"] = int(arguments[0])
+        aliases = {
+            "greenonly": (1.0, 0.0, 0.0),
+            "capacityonly": (0.0, 1.0, 0.0),
+            "networkonly": (0.0, 0.0, 1.0),
+            "balanced": (0.3, 0.3, 0.3),
+        }
+        weights = (
+            tuple(map(float, arguments[1:])) if name == "weighted" else aliases[name]
+        )
+    parameters.update(zip(weight_columns, weights, strict=True))
     return parameters
 
 
-def prepare_results(dataframe: pd.DataFrame) -> pd.DataFrame:
-    configuration = dataframe[list(CONFIG_COLUMNS)].rename(columns=CONFIG_COLUMNS)
-    heuristic_data = pd.DataFrame(
-        configuration["heuristic"].map(heuristic_parameters).tolist(),
-        index=dataframe.index,
+def with_heuristic_metadata(results: pd.DataFrame) -> pd.DataFrame:
+    """Record weights and order, including defaults for historical results."""
+    results = results.copy()
+    metadata = pd.DataFrame(
+        results["heuristic"].map(heuristic_parameters).tolist(),
+        index=results.index,
+        columns=list(heuristic_parameters("optimum")),
     )
+    for column in metadata:
+        results[column] = metadata[column]
+    if "service_order" not in results:
+        results["service_order"] = None
+    optimum = results["heuristic"].eq("optimum")
+    results.loc[optimum, "service_order"] = None
+    missing = results["service_order"].isna() & ~optimum
+    results.loc[missing, "service_order"] = np.where(
+        results.loc[missing, "heuristic_name"].eq("networkaware"),
+        "traffic",
+        "resources",
+    )
+    invalid = results["service_order"].notna() & ~results["service_order"].isin(
+        ["resources", "traffic"]
+    )
+    if invalid.any():
+        raise ValueError("Unknown service_order in results")
+    return results
+
+
+def prepare_results(dataframe: pd.DataFrame) -> pd.DataFrame:
+    order_key = "config/placement/service_order"
+    configuration = dataframe[
+        [key for key in CONFIG_COLUMNS if key != order_key]
+    ].rename(columns=CONFIG_COLUMNS)
+    configuration["service_order"] = dataframe.get(order_key, None)
     measured = dataframe.reindex(
         columns=[*STATISTIC_COLUMNS, *EXECUTION_COLUMNS, *SCI_COLUMNS, *SOLVER_COLUMNS]
     )
-    results = pd.concat([configuration, heuristic_data, measured], axis=1)
-    return attach_optima(results)
+    return attach_optima(pd.concat([configuration, measured], axis=1))
 
 
 def attach_optima(results: pd.DataFrame) -> pd.DataFrame:
-    results = results.copy()
+    results = with_heuristic_metadata(results)
     results[SCI_COLUMNS] = results[SCI_COLUMNS].apply(pd.to_numeric, errors="raise")
     results["component_sci"] = (
         results["component_operational_sci"] + results["component_embodied_sci"]
@@ -110,7 +146,11 @@ def attach_optima(results: pd.DataFrame) -> pd.DataFrame:
     results["objective_sci"] = results["component_sci"] + np.where(
         results["scope"] == "components_and_network", results["network_sci"], 0
     )
-    keys = [column for column in CONFIG_COLUMNS.values() if column != "heuristic"]
+    keys = [
+        column
+        for column in CONFIG_COLUMNS.values()
+        if column not in {"heuristic", "service_order"}
+    ]
     references = results.loc[
         (results["heuristic"] == "optimum")
         & results["success"]

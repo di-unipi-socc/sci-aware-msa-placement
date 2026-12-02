@@ -35,27 +35,6 @@ interactionSCI((A,B,AvgGB), P, Operational, Embodied) :-
     member(on(B,N2), P),
     transferCarbon(N1, N2, AvgGB, Operational, Embodied).
 
-partialNetworkSCI(App, P, SCI) :-
-    application(App, _, Endpoints),
-    findall(EndpointSCI,
-        (member(Endpoint,Endpoints),
-         partialEndpointNetworkSCI(Endpoint,P,EndpointSCI)),
-        EndpointSCIs),
-    sum_list(EndpointSCIs, SCI).
-
-partialEndpointNetworkSCI(Endpoint, P, SCI) :-
-    endpoint(Endpoint, Interactions),
-    probability(Endpoint, Probability),
-    findall(Carbon,
-        (member((A,B,AvgGB),Interactions),
-         member(on(A,N1),P),
-         member(on(B,N2),P),
-         transferCarbon(N1,N2,AvgGB,Operational,Embodied),
-         Carbon is Operational + Embodied),
-        Carbons),
-    sum_list(Carbons, InteractionSCI),
-    SCI is Probability * InteractionSCI.
-
 transferCarbon(_, _, 0, 0, 0).
 transferCarbon(N1, N2, GB, Operational, Embodied) :-
     GB > 0,
