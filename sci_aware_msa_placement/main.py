@@ -74,7 +74,7 @@ def heuristic_parameters(heuristic: str) -> dict:
 
     name, raw_arguments = heuristic[:-1].split("(", maxsplit=1)
     arguments = raw_arguments.split(",")
-    parameters["heuristic_name"] = name
+    parameters["heuristic_name"] = config.PAIR_MODES.get(heuristic, name)
     weight_columns = ("green_weight", "capacity_weight", "centrality_weight")
     if name == "networkaware":
         # Read historical Parquets; this mode is no longer an executable strategy.
@@ -123,6 +123,10 @@ def with_heuristic_metadata(results: pd.DataFrame) -> pd.DataFrame:
 
 
 def prepare_results(dataframe: pd.DataFrame) -> pd.DataFrame:
+    dataframe = dataframe.rename(columns={
+        f"config/placement/application/{field}": f"config/scenario/application/{field}"
+        for field in ("size", "topology")
+    })
     order_key = "config/placement/service_order"
     configuration = dataframe[
         [key for key in CONFIG_COLUMNS if key != order_key]

@@ -9,6 +9,9 @@ Or specify different paths:
         --optimum results/parquets/network-sci-optimum-v1/raw-sci-aware.parquet \
         --output results/parquets/network-sci-merged/raw-sci-aware.parquet
 
+Use --inputs previous.parquet additional.parquet --output merged.parquet
+to combine any number of mixed heuristic and MILP batches.
+
 Inputs must use the same generators and global experimental parameters.
 Service orders remain distinct and reuse the same certified MILP references.
 Both scopes remain distinct. Failed or uncertified MILP rows remain available
@@ -77,13 +80,21 @@ def main() -> None:
         type=Path,
         default=parquets / "network-sci-merged" / "raw-sci-aware.parquet",
     )
+    parser.add_argument("--inputs", nargs="+", type=Path, help="Mixed batches to merge")
     args = parser.parse_args()
-    if args.output.resolve() in {args.heuristics.resolve(), args.optimum.resolve()}:
-        parser.error("The output must differ from both input files")
+    inputs = args.inputs or [args.heuristics, args.optimum]
+    if args.output.resolve() in {path.resolve() for path in inputs}:
+        parser.error("The output must differ from every input file")
 
-    results = merge_results(
-        pd.read_parquet(args.heuristics), pd.read_parquet(args.optimum)
-    )
+    if args.inputs:
+        combined = pd.concat(
+            [with_heuristic_metadata(pd.read_parquet(path)) for path in inputs],
+            ignore_index=True,
+        )
+        baseline = combined["heuristic"].eq("optimum")
+        results = merge_results(combined.loc[~baseline], combined.loc[baseline])
+    else:
+        results = merge_results(pd.read_parquet(args.heuristics), pd.read_parquet(args.optimum))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     results.to_parquet(args.output, index=False)
     heuristics = results.loc[results["heuristic"].ne("optimum")]

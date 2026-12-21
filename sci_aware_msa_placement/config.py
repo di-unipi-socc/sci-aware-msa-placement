@@ -12,7 +12,7 @@ PROLOG_DIR = PROJECT_ROOT / "prolog"
 PLACEMENT_PL = PROLOG_DIR / "placement.pl"
 
 # Execution
-EXPERIMENT_NAME = "network-sci-heuristics-v3"
+EXPERIMENT_NAME = "network-sci-expanded-v4"
 RAY_ADDRESS = "auto"
 CPUS_PER_TRIAL = 4
 TIMEOUT_SECONDS = 1800
@@ -24,7 +24,7 @@ RESTART_ERRORED_TRIALS = True
 
 # Experimental grid
 SEEDS = [151195, 30997, 50296, 42, 21297]
-SYNTHETIC_APPLICATION_SIZES = [10, 20, 40]
+SYNTHETIC_APPLICATION_SIZES = [10, 20, 30, 40]
 SYNTHETIC_APPLICATION_TOPOLOGIES = ["erdos_renyi", "barabasi_albert"]
 APPLICATIONS = [
     {"topology": topology, "size": size}
@@ -40,19 +40,29 @@ INFRASTRUCTURE_TOPOLOGIES = [
 INFRASTRUCTURE_DENSITIES = ["sparse", "medium", "dense"]
 TOP_K_VALUES = [1, 100, 1000]
 SERVICE_ORDERS = ["resources", "traffic"]
-# For a MILP-only run, use HEURISTICS = ["optimum"] and its experiment name.
+PAIR_WEIGHTS = {
+    "green-capacity": (0.5, 0.5, 0),
+    "green-network": (0.5, 0, 0.5),
+    "capacity-network": (0, 0.5, 0.5),
+}
+PAIR_MODES = {
+    f"weighted({k},{green},{capacity},{network})": label
+    for label, (green, capacity, network) in PAIR_WEIGHTS.items()
+    for k in TOP_K_VALUES
+}
 HEURISTICS = [
     f"{name}({k})"
     for name in ["greenonly", "capacityonly", "networkonly", "balanced"]
     for k in TOP_K_VALUES
-]
-# Custom weights can be added as weighted(K,greenness,capacity,closeness).
+] + list(PAIR_MODES)
 SCOPES = ["components_only", "components_and_network"]
+# v3 already covers the original four strategies and both MILP scopes.
 PLACEMENT_CONFIGS = [
-    {"heuristic": heuristic, "scope": scope, "service_order": order}
-    for heuristic in HEURISTICS
-    for order in ([None] if heuristic == "optimum" else SERVICE_ORDERS)
-    for scope in (SCOPES if heuristic == "optimum" else ["components_and_network"])
+    {"application": app, "heuristic": mode, "scope": scope, "service_order": order}
+    for app in APPLICATIONS
+    for mode in (HEURISTICS + ["optimum"] if app["size"] == 30 else PAIR_MODES)
+    for order in ([None] if mode == "optimum" else SERVICE_ORDERS)
+    for scope in (SCOPES if mode == "optimum" else ["components_and_network"])
 ]
 ROUTE_PROFILES = [
     {
@@ -88,12 +98,10 @@ INFRASTRUCTURE_GRAPHS = (
 SCENARIOS = [
     {
         "seed": seed,
-        "application": application,
         "infrastructure_size": infrastructure_size,
         "infrastructure_graph": infrastructure_graph,
     }
     for seed in SEEDS
-    for application in APPLICATIONS
     for infrastructure_size in INFRASTRUCTURE_SIZES
     for infrastructure_graph in INFRASTRUCTURE_GRAPHS
 ]
