@@ -14,13 +14,21 @@ PLACEMENT_PL = PROLOG_DIR / "placement.pl"
 # Execution
 EXPERIMENT_NAME = "network-sci-expanded-v4"
 RAY_ADDRESS = "auto"
-CPUS_PER_TRIAL = 4
+HEURISTIC_CPUS_PER_TRIAL = 4
+MILP_CPUS_PER_TRIAL = 16
 TIMEOUT_SECONDS = 1800
 ENCODING = "utf-8"
 RESUME_EXPERIMENT = True
 RESUME_UNFINISHED_TRIALS = True
 RESUME_ERRORED_TRIALS = False
 RESTART_ERRORED_TRIALS = True
+
+
+def trial_resources(parameters: dict) -> tune.PlacementGroupFactory:
+    is_milp = parameters["placement"]["heuristic"] == "optimum"
+    cpus = MILP_CPUS_PER_TRIAL if is_milp else HEURISTIC_CPUS_PER_TRIAL
+    return tune.PlacementGroupFactory([{"CPU": cpus}])
+
 
 # Experimental grid
 SEEDS = [151195, 30997, 50296, 42, 21297]

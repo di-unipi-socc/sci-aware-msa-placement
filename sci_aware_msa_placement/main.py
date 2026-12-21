@@ -201,7 +201,7 @@ def attach_optima(results: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_tuner() -> tune.Tuner:
-    trainable = tune.with_resources(run_experiment, {"cpu": config.CPUS_PER_TRIAL})
+    trainable = tune.with_resources(run_experiment, config.trial_resources)
     experiment_path = config.OUTPUT_DIR / config.EXPERIMENT_NAME
     if config.RESUME_EXPERIMENT and tune.Tuner.can_restore(str(experiment_path)):
         return tune.Tuner.restore(
