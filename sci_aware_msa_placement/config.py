@@ -12,7 +12,7 @@ PROLOG_DIR = PROJECT_ROOT / "prolog"
 PLACEMENT_PL = PROLOG_DIR / "placement.pl"
 
 # Execution
-EXPERIMENT_NAME = "network-sci-expanded-v4"
+EXPERIMENT_NAME = "network-sci-expanded-v5"
 RAY_ADDRESS = "auto"
 HEURISTIC_CPUS_PER_TRIAL = 4
 MILP_CPUS_PER_TRIAL = 16
@@ -68,7 +68,7 @@ SCOPES = ["components_only", "components_and_network"]
 PLACEMENT_CONFIGS = [
     {"application": app, "heuristic": mode, "scope": scope, "service_order": order}
     for app in APPLICATIONS
-    for mode in (HEURISTICS + ["optimum"] if app["size"] == 30 else PAIR_MODES)
+    for mode in (HEURISTICS + ["optimum"] if app["size"] == 30 else HEURISTICS)
     for order in ([None] if mode == "optimum" else SERVICE_ORDERS)
     for scope in (SCOPES if mode == "optimum" else ["components_and_network"])
 ]
