@@ -217,6 +217,7 @@ __marimo__/
 
 # Custom
 *.DS_Store
+.codegraph
 /output
 /debug-dir
 /data/infrastructures/*

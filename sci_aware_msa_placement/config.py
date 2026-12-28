@@ -12,7 +12,7 @@ PROLOG_DIR = PROJECT_ROOT / "prolog"
 PLACEMENT_PL = PROLOG_DIR / "placement.pl"
 
 # Execution
-EXPERIMENT_NAME = "network-sci-expanded-v5"
+EXPERIMENT_NAME = "network-sci"
 RAY_ADDRESS = "auto"
 HEURISTIC_CPUS_PER_TRIAL = 4
 MILP_CPUS_PER_TRIAL = 16
@@ -64,11 +64,11 @@ HEURISTICS = [
     for k in TOP_K_VALUES
 ] + list(PAIR_MODES)
 SCOPES = ["components_only", "components_and_network"]
-# v3 already covers the original four strategies and both MILP scopes.
+# Run every heuristic and both MILP objectives for each application.
 PLACEMENT_CONFIGS = [
     {"application": app, "heuristic": mode, "scope": scope, "service_order": order}
     for app in APPLICATIONS
-    for mode in (HEURISTICS + ["optimum"] if app["size"] == 30 else HEURISTICS)
+    for mode in HEURISTICS + ["optimum"]
     for order in ([None] if mode == "optimum" else SERVICE_ORDERS)
     for scope in (SCOPES if mode == "optimum" else ["components_and_network"])
 ]

@@ -1,123 +1,120 @@
-# SCI-aware Micro-service Application placement
+# SCI-aware microservice placement
 
-SCI-aware MSA placement is an experimental framework for evaluating microservice
-application placement strategies under [Software Carbon Intensity](https://sci.greensoftware.foundation)
- (SCI)-aware objectives.
+This repository evaluates microservice placements in cloud–edge infrastructures.
+Seven SWI-Prolog strategies rank nodes and search for low
+[Software Carbon Intensity (SCI)](https://sci.greensoftware.foundation)
+placements. An OR-Tools/SCIP mixed-integer model provides two baselines, one
+optimising component emissions alone and one including data transfers.
 
-The project adopts a declarative methodology based on SWI-Prolog to model
-microservice applications, infrastructure resources, placement constraints, and
-SCI-aware optimisation goals. Placement strategies are expressed as logical
-predicates, making the decision process explicit, inspectable, and extensible.
+The [experimental setup](EXPERIMENTAL_SETUP.md) describes the generators,
+weights, solver, measurements and matching rules. The
+[consolidated dataset](results/parquets/network-sci/raw-sci-aware.parquet)
+contains **71,280 trials**. The original ESOCC results remain under
+`results/parquets/exp-1` through `exp-3`.
 
-## Repo structure
+## Reproduce the paper figures from the published results
 
-```text
-.
-├── data/
-│   ├── applications/              # Prolog application examples
-│   └── infrastructures/           # Prolog infrastructure examples
-├── prolog/                        # Placement model, heuristics, and Prolog utilities
-├── results/
-│   ├── notebooks/                 # Result cleaning and plotting notebooks
-│   └── parquets/                  # Raw experiment outputs
-├── sci_aware_msa_placement/
-│   ├── builder.py                 # Application and infrastructure generation
-│   ├── config.py                  # Ray grid and generator parameters
-│   ├── experiment.py              # Single experiment execution
-│   ├── main.py                    # Ray Tune entrypoints
-│   └── utils.py                   # Shared parsing and path helpers
-└── README.md
-```
-
-## How to use
-### Requirements
-
-- Python 3.12 or newer
-- [uv](https://docs.astral.sh/uv/) for dependency management
-- [SWI-Prolog](https://www.swi-prolog.org/) available on `PATH`
-
-Install the Python dependencies:
+Run the following commands from the repository root with [uv](https://docs.astral.sh/uv/)
+and Python 3.12. This path reads the published Parquet directly. It requires
+neither a running Ray cluster nor a SWI-Prolog installation.
 
 ```bash
-uv venv # recommended to avoid conflicts with system packages
-uv sync
+uv sync --locked --python 3.12
+uv run ipython results/notebooks/paper.ipynb
 ```
 
-### Run the Full Experiment
+To run interactively, open [paper.ipynb](results/notebooks/paper.ipynb)
+in a notebook editor, select the project `.venv` kernel and run all cells.
 
-Start or connect to a Ray cluster, then run the main entrypoint:
+The notebook writes five PDFs to [results/plots/network-sci/paper/](results/plots/network-sci/paper/).
+
+| PDF | Comparison |
+|---|---|
+| `objectives.pdf` | Component-only and total MILP objectives on matched peak and off-peak inputs |
+| `boutique-quality.pdf` | Online Boutique SCI relative to the certified total optimum |
+| `synthetic-gaps.pdf` | Median percentage gap by synthetic application size |
+| `placement-time.pdf` | Heuristic and MILP placement times by infrastructure size |
+| `milp-certification.pdf` | Certified and feasible synthetic MILP placements by problem size |
+
+For the full analysis, run [network.ipynb](results/notebooks/network.ipynb).
+
+```bash
+uv run ipython results/notebooks/network.ipynb
+```
+
+The default settings generate 13 figures in `results/plots/network-sci/` and display
+matching tables in the notebook. The first cell controls
+`PAPER_K`, figure styling and the `EXPORT_TABLE_TEX`, `EXPORT_TABLE_CSV` and
+`EXPORT_TABLE_HTML` flags. All three flags default to `False`. Set the desired formats to `True` and rerun all cells to write files under `results/tables/network-sci/`. Both
+notebooks replace existing files with the same names.
+
+## Rerun the experiments
+
+Figure reproduction and a fresh solver run are separate workflows. **The
+default experiment writes to the same Parquet path as the published dataset.**
+Use a separate checkout for a rerun, or set `EXPERIMENT_NAME` to a fresh name
+in [config.py](sci_aware_msa_placement/config.py) before starting. The shipped
+grid already includes every strategy and both MILP objectives in one run.
+
+### Check the environment
+
+Install Python dependencies as above. Make [SWI-Prolog](https://www.swi-prolog.org/)
+with MQI available on `PATH` on every worker before starting Ray. The final
+heuristic batch used SWI-Prolog 11.0.4. OR-Tools supplies SCIP.
+
+```bash
+swipl --version
+swipl -q -g "use_module(library(mqi)), halt"
+uv run python -c 'from ortools.linear_solver import pywraplp; print(pywraplp.Solver.CreateSolver("SCIP").SolverVersion())'
+uv run debug
+```
+
+`debug` runs one `DEBUG_CONFIG` placement and retains its generated Prolog
+inputs under `debug-dir/`. It does not launch the grid.
+
+### Run all 71,280 trials
+
+With `RAY_ADDRESS = "auto"`, start a local Ray head only if no cluster is
+already running. Each heuristic reserves 4 logical CPUs and each MILP reserves
+16. At least one node must accommodate the largest reservation. Adjust
+`HEURISTIC_CPUS_PER_TRIAL` and `MILP_CPUS_PER_TRIAL` to the available resources
+if needed. SCIP uses one solver thread. Large instances can consume substantial RAM.
 
 ```bash
 uv run ray start --head --port 0
+uv run ray status # to check the cluster is running
 uv run experiments
 ```
 
-Run the single configuration defined as `DEBUG_CONFIG` in `config.py` with:
+Ray Tune stores trial state in `output/<EXPERIMENT_NAME>/`. When the run
+returns, the driver writes `results/parquets/<EXPERIMENT_NAME>/raw-sci-aware.parquet`.
+No merge step is needed. Rerun the same command with the same experiment name
+to restore an interrupted grid. Use a new name when changing the search space.
 
-```bash
-uv run --active debug
-```
+For a separate rerun, point `EXPERIMENT_NAME` in `network.ipynb` and `batch`
+in `paper.ipynb` at its directory name. The paper notebook checks the published
+sample counts. Hardware and solver timeouts can change how many optima are
+certified. See [validation and sample selection](EXPERIMENTAL_SETUP.md#validation-and-sample-selection)
+before interpreting a new run.
 
-Its generated inputs remain available in `debug-dir/`. Change `DEBUG_DIR` in
-`sci_aware_msa_placement/config.py` to use another location.
+## Code map
 
-Results are saved as:
+| Path | Purpose |
+|---|---|
+| [config.py](sci_aware_msa_placement/config.py) | Search space, seeds, resources, solver settings and output paths |
+| [builder.py](sci_aware_msa_placement/builder.py) | NetworkX generators and Prolog facts |
+| [experiment.py](sci_aware_msa_placement/experiment.py) | Trial execution and Prolog validation |
+| [optimum.py](sci_aware_msa_placement/optimum.py) | OR-Tools/SCIP model |
+| [main.py](sci_aware_msa_placement/main.py) | Ray Tune, reference matching and Parquet export |
+| [prolog/](prolog/) | Placement constraints, node scores, search and SCI calculations |
 
-```text
-results/parquets/network-sci-milp-v1/raw-sci-aware.parquet
-```
+## Weighted top-k queries
 
-Each Ray Tune trial generates its Prolog inputs in a temporary directory and
-deletes them after execution. Its result dictionary is collected with the
-other trials in the final Parquet file. Debug inputs remain available in
-`debug-dir/`.
-
-The Ray Tune search space is defined in
-`sci_aware_msa_placement/config.py` and covers:
-
-- synthetic Erdős–Rényi and Barabási–Albert applications with 10, 20, and 40 services
-- the 10-service Online Boutique topology with randomized requirements and traffic
-- synthetic infrastructures with 16, 32, 64, 128, 256, and 512 nodes
-- native NetworkX Erdős–Rényi, Barabási–Albert, and Internet AS graphs
-- sparse, medium, and dense infrastructures with target mean degree 2, 4, and 8
-- fixed topology-density scenarios by default: ER-dense, BA-medium, and AS-sparse
-- component-only and component-plus-network SCI
-- SCIP MILP placements (with certified optimum references) and weighted top-k placements
-- multiple seeds, independent top-k values and static resource/traffic service orders
-- RENATER Montpellier peak and off-peak route profiles
-- network embodied emissions fixed to zero
-- random resource profiles independent of application requirements
-- component and network operational and embodied SCI outputs
-
-All scenarios use the random generator, with the same resource profiles and
-parameter ranges as before. `optimum` solves an OR-Tools/SCIP MILP separately
-for component-only and component-plus-network SCI, with a configurable timeout.
-Only certified optima are joined to the corresponding heuristic results;
-missing baseline references remain null. No artificial node classes are used.
-See `EXPERIMENTAL_SETUP.md` for the formulation, ranges and result schema.
-
-Set `FIX_TOPOLOGY_DENSITY = False` in `config.py` to evaluate all nine
-topology-density combinations instead of the three fixed scenarios.
-
-Existing Ray Tune state is restored by default. Unfinished trials resume and
-errored trials restart according to the `RESUME_*` and
-`RESTART_ERRORED_TRIALS` settings in `config.py`.
-
-The current heuristic experiment is `network-sci-heuristics-v3`; do not resume
-an older heuristic experiment after changing this grid. Four strategies use
-K=1/100/1000 and both static service orders, for **30,240 heuristic trials**.
-The 2,520 MILP trials are independent of service order and can be run separately
-with `HEURISTICS = ["optimum"]` and an appropriate experiment name. Existing
-certified MILP results remain reusable because inputs and objectives are unchanged.
-CPU reservations, thread counts, timeouts and input ranges are unchanged.
-`MILP_TIMEOUT_SECONDS = None` disables the MILP timeout. Feasible incumbents
-are saved but never used as certified optimum references.
-
-### Weighted top-k queries
+Load the application, infrastructure and `prolog/placement.pl` before running these queries.
 
 All Prolog strategies use one top-k engine, choosing the minimum total SCI
 (components plus network) among the first K eligible placements. Node scores
-are the unchanged normalized green, capacity and closeness scores:
+are the normalized green, capacity and closeness scores:
 
 | Helper | Greenness | Capacity | Closeness |
 |---|---:|---:|---:|
@@ -131,7 +128,7 @@ The generic mode `weighted(K,G,C,N)` accepts custom nonnegative weights.
 Weights are ranking coefficients, not emission coefficients. Equal balanced
 weights need not sum to one to produce the same node ordering.
 
-`placement/6` is unchanged. Bare helpers default to descending normalized
+`placement/6` accepts a mode and a reporting scope. Bare helpers default to descending normalized
 resource requirements. Wrap a mode in `ordered(resources,Mode)` or
 `ordered(traffic,Mode)` to select a static, precomputed service order. Traffic
 is descending probability-weighted incident GB across endpoint interactions.
@@ -143,30 +140,8 @@ placement(ordered(resources, balanced(100)), components_and_network, App, P, SCI
 placement(ordered(traffic, weighted(100,0.2,0.3,0.5)), components_and_network, App, P, SCI, Nodes).
 ```
 
-K values remain separate runs with independent timings; there are no reused
-enumeration checkpoints. Experiment parameters record `service_order` alongside
-`heuristic`, while the exported Parquet also contains K and all three weights.
-Only MILP uses both search scopes; heuristic component-only values are derived
-from the saved placement for analysis.
-
-### Analyse Results
-
-`results/notebooks/merge_results.py` combines separate heuristic and MILP
-Parquets. Reference joins ignore the service order, but preserve it on each
-heuristic row. Old MILP exports need no regeneration. Historical heuristic
-Parquets are interpreted with their original resource or traffic ordering.
-
-`results/notebooks/network.ipynb` reads the merged Parquet, filters by
-`service_order`, and produces separate figures for resources and traffic.
-Order-independent MILP rows are reused only in plotting views, not trial counts.
-Only certified references are used for absolute, percentage and ratio gaps.
-
 ## Citation
 
-The accompanying paper:
-
 > [Jacopo Massa](https://pages.di.unipi.it/massa), [Stefano Forti](https://pages.di.unipi.it/forti), Sara Bruschi, [Jacopo Soldani](https://pages.di.unipi.it/soldani), [Antonio Brogi](https://pages.di.unipi.it/brogi)<br>
-> **SCI-aware application placement in the cloud-edge continuum**, <br>	
-> [12th European Conference on Service-Oriented and Cloud Computing](https://conf.researchr.org/home/esocc-2026), ESOCC 2026.
-
-has been accepted for publication, other metadata will be added here once available.
+> [**SCI-Aware Application Placement in the Cloud-Edge Continuum**](https://doi.org/10.1007/978-3-032-37831-6_6), <br>
+> Service-Oriented and Cloud Computing (ESOCC 2026), Lecture Notes in Computer Science, vol. 16834, pp. 87–101, Springer, 2026.
