@@ -11,14 +11,14 @@ node(zurich_regional, tor(3.0,7,1.5,1.5), 0.0060, 6, 330, 1.18).
 node(paris_cloud,     tor(4.0,8,2.0,2.0), 0.0075, 5, 480, 1.16).
 node(frankfurt_cloud, tor(4.0,8,2.0,2.0), 0.0075, 5, 500, 1.20).
 
-carbon_intensity(pisa_edge, 0.29).
-carbon_intensity(florence_edge, 0.21).
-carbon_intensity(bologna_edge, 0.36).
-carbon_intensity(rome_edge, 0.33).
-carbon_intensity(milan_regional, 0.19).
-carbon_intensity(zurich_regional, 0.08).
-carbon_intensity(paris_cloud, 0.07).
-carbon_intensity(frankfurt_cloud, 0.31).
+carbonIntensity(pisa_edge, 0.29).
+carbonIntensity(florence_edge, 0.21).
+carbonIntensity(bologna_edge, 0.36).
+carbonIntensity(rome_edge, 0.33).
+carbonIntensity(milan_regional, 0.19).
+carbonIntensity(zurich_regional, 0.08).
+carbonIntensity(paris_cloud, 0.07).
+carbonIntensity(frankfurt_cloud, 0.31).
 
 % Operational/production kgCO2eq/GB: Ficher et al. (2021), Table III.
 % networkIntensity/4 scales these 700 km reference values by route distance.

@@ -235,7 +235,7 @@ def build_network(parameters: dict, output_dir: Path) -> tuple[Path, dict]:
             f"{_number(embodied)},{_number(pue)})."
         )
         carbon_intensity_lines.append(
-            f"carbon_intensity({node},{_number(carbon_intensity)})."
+            f"carbonIntensity({node},{_number(carbon_intensity)})."
         )
 
     lines = [

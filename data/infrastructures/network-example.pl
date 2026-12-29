@@ -3,9 +3,9 @@
 node(n1, tor(2,4,1,1), 0.005, 5, 200, 1.1).
 node(n2, tor(4,8,2,2), 0.008, 5, 400, 1.2).
 node(n3, tor(8,16,10,10), 0.010, 5, 800, 1.3).
-carbon_intensity(n1, 0.4).
-carbon_intensity(n2, 0.2).
-carbon_intensity(n3, 0.1).
+carbonIntensity(n1, 0.4).
+carbonIntensity(n2, 0.2).
+carbonIntensity(n3, 0.1).
 
 % Core operational/production kgCO2eq/GB: Ficher et al. (2021), Table III.
 % These include the study's electricity factor/PUE; do not apply them again.

@@ -90,7 +90,7 @@ operationalEnergy(N, Ms, E) :-
     E is PUE * (TiR * 365 * 24) * PowerPerCPU * CPUReq.
 
 operationalCarbon(N, Ms, O) :-
-    carbon_intensity(N, I),
+    carbonIntensity(N, I),
     operationalEnergy(N, Ms, E),
     O is E * I.
 

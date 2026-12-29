@@ -10,7 +10,7 @@
 
 operationalFactor(N, Factor) :-
     node(N, _, PowerPerCPU, _, _, PUE),
-    carbon_intensity(N, CarbonIntensity),
+    carbonIntensity(N, CarbonIntensity),
     Factor is PUE * CarbonIntensity * PowerPerCPU.
 
 manufacturingFactor(N, Factor) :-
